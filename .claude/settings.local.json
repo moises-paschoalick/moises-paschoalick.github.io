@@ -22,7 +22,16 @@
       "Bash(docker exec pattern-quest-frontend *)",
       "Bash(git add *)",
       "Bash(git commit *)",
-      "Bash(git checkout *)"
+      "Bash(git checkout *)",
+      "Bash(git push *)",
+      "Bash(cp -r /home/moises/Desktop/DEV/moises-paschoalick.github.io/openspec/changes/scrollbar-dark-mode/specs/scrollbar-estilo /home/moises/Desktop/DEV/moises-paschoalick.github.io/openspec/specs/scrollbar-estilo)",
+      "Bash(cp -r /home/moises/Desktop/DEV/moises-paschoalick.github.io/openspec/changes/melhorias-cards-dor-solucao/specs/cards-apresentacao /home/moises/Desktop/DEV/moises-paschoalick.github.io/openspec/specs/cards-apresentacao)",
+      "Bash(python3 -c \"import json,sys; d=json.load\\(sys.stdin\\); print\\('images' in d, d.get\\('images','NOT FOUND'\\)\\)\")",
+      "Bash(cp -r /home/moises/Desktop/DEV/moises-paschoalick.github.io/openspec/changes/sidebar-visual-indicators/specs/portal-navigation /home/moises/Desktop/DEV/moises-paschoalick.github.io/openspec/specs/portal-navigation)",
+      "Bash(cp -r /home/moises/Desktop/DEV/moises-paschoalick.github.io/openspec/changes/sidebar-visual-indicators/specs/sidebar-status-indicators /home/moises/Desktop/DEV/moises-paschoalick.github.io/openspec/specs/sidebar-status-indicators)",
+      "Bash(mkdir patterns *)",
+      "Bash(mv index.html js styles content assets public animacao.js jquery-3.4.1.min.js exemplo_animacao.html patterns/)",
+      "Bash(rmdir backend *)"
     ]
   }
 }
