@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>State Game — Aprenda com o Pedido que Quebra em Silêncio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+  <link rel="stylesheet" href="styles/game.css">
+</head>
+<body>
+
+  <header class="game-header">
+    <span class="rule-of-gold">
+      Objeto muda de comportamento? → Transições controladas? → Estado protege a si mesmo? → <strong>State</strong>
+    </span>
+  </header>
+
+  <div class="game-layout">
+
+    <nav class="game-sidebar">
+      <div class="sidebar-title">Modos</div>
+      <ul class="mode-list" id="modeList">
+        <li class="mode-item" data-mode="home">🏠 Início</li>
+        <li class="mode-item" data-mode="string-problem">⚠️ O Problema do String</li>
+        <li class="mode-item" data-mode="order-simulator">🎮 Simulador de Pedido</li>
+        <li class="mode-item" data-mode="diagram">🗺️ Diagrama UML</li>
+        <li class="mode-item" data-mode="drag-drop">🖱️ Arrastar e Soltar</li>
+        <li class="mode-item" data-mode="error-hunt">🔍 Caça ao Erro</li>
+        <li class="mode-item" data-mode="flashcards">🃏 Flashcards</li>
+        <li class="mode-item" data-mode="interview">🎤 Modo Entrevista</li>
+      </ul>
+    </nav>
+
+    <main class="game-main" id="gameMain">
+      <!-- conteúdo renderizado aqui pelo game.js -->
+    </main>
+
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+  <script src="js/spaced-review.js"></script>
+  <script src="js/game.js"></script>
+  <!-- conteúdo -->
+  <script src="content/state-code.js"></script>
+  <script src="content/flashcard-data.js"></script>
+  <script src="content/interview-questions.js"></script>
+  <!-- modos -->
+  <script src="js/modes/string-problem.js"></script>
+  <script src="js/modes/order-simulator.js"></script>
+  <script src="js/modes/diagram.js"></script>
+  <script src="js/modes/drag-drop.js"></script>
+  <script src="js/modes/error-hunt.js"></script>
+  <script src="js/modes/flashcards.js"></script>
+  <script src="js/modes/interview.js"></script>
+</body>
+</html>

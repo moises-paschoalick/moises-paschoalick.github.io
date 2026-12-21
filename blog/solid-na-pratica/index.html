@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOLID na prática com Java — Moisés Paschoalick</title>
+    <meta name="description" content="Veja como aplicar o princípio da responsabilidade única em Java separando o cálculo de um pedido, a persistência e o envio da confirmação.">
+    <meta property="og:title" content="SOLID na prática com Java">
+    <meta property="og:description" content="Veja como aplicar o princípio da responsabilidade única em Java separando o cálculo de um pedido, a persistência e o envio da confirmação.">
+    <meta property="og:type" content="article">
+    <link rel="stylesheet" href="../styles/blog.css">
+</head>
+<body>
+    <header class="site-header"><div class="bar-inner"><a class="brand" href="../../index.html#introduction"><svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="10" fill="#ffffff"></rect><path d="M13 30 V10" fill="none" stroke="#000000" stroke-width="3" stroke-linecap="round"></path><circle cx="19.5" cy="9.5" r="1.5" fill="#000000"></circle><circle cx="24.1" cy="11.4" r="1.9" fill="#000000"></circle><circle cx="26" cy="16" r="2.4" fill="#000000"></circle><circle cx="24.1" cy="20.6" r="1.9" fill="#000000"></circle><circle cx="19.5" cy="22.5" r="1.5" fill="#000000"></circle></svg>
+<span>paschoalick</span></a><nav aria-label="Principal"><a href="../../index.html#introduction">Portfólio</a><a href="../index.html">Blog</a></nav></div></header>
+    <div class="page">
+
+        <main>
+            <header class="post-header">
+                <h1>SOLID na prática com Java</h1>
+                <div class="post-meta">
+                    <span>26 de maio de 2026</span>
+                    <span class="tag">java</span><span class="tag">solid</span><span class="tag">boas-práticas</span>
+                </div>
+            </header>
+
+            <article class="post-content">
+<h2>O que é SOLID?</h2>
+<p>SOLID é a sigla de cinco princípios de design orientado a objetos. Cada letra corresponde ao nome de um princípio em inglês.</p>
+<ul>
+<li><strong>S</strong> — Single Responsibility Principle (responsabilidade única)</li>
+<li><strong>O</strong> — Open/Closed Principle (aberto/fechado)</li>
+<li><strong>L</strong> — Liskov Substitution Principle (substituição de Liskov)</li>
+<li><strong>I</strong> — Interface Segregation Principle (segregação de interfaces)</li>
+<li><strong>D</strong> — Dependency Inversion Principle (inversão de dependência)</li>
+</ul>
+<p>Vamos aplicar o primeiro deles, a responsabilidade única, à classe <code>Pedido</code> de uma loja.</p>
+<p>Imagine que a loja passou a oferecer frete grátis para pedidos acima de R$ 200. Para implementar a regra, você abre a classe <code>Pedido</code> e encontra, ao lado do cálculo do total, o código que grava no banco e envia e-mails. Quais dessas rotinas você precisa entender para mudar o valor cobrado?</p>
+<h2>Três mudanças chegam à mesma classe</h2>
+<p>O princípio da responsabilidade única (SRP), o primeiro dos cinco princípios de SOLID, ajuda a identificar regras que mudam por motivos diferentes. Neste esboço em Java, observe o que cada método precisa conhecer.</p>
+<div class="code-block">
+<div class="code-header">
+  <span class="code-lang">java</span>
+  <button class="copy-btn" title="Copiar código" onclick="copyCode(this)">
+    <span class="icon-copy"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span>
+    <span class="icon-check" style="display:none"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+  </button>
+</div>
+<pre><code class="hljs language-java"><span class="code-line"><span class="hljs-comment">// Violando SRP</span></span><span class="code-line"><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">Pedido</span> {</span><span class="code-line">    <span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">calcularTotal</span><span class="hljs-params">()</span> { ... }</span><span class="code-line">    <span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">salvarNoBanco</span><span class="hljs-params">()</span> { ... }</span><span class="code-line">    <span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">enviarEmail</span><span class="hljs-params">()</span> { ... }</span><span class="code-line">}</span></code></pre>
+</div>
+<p><code>calcularTotal()</code> depende das regras comerciais. Já <code>salvarNoBanco()</code> precisa conhecer a estrutura das tabelas, enquanto <code>enviarEmail()</code> lida com o conteúdo e a entrega da mensagem. Uma alteração no frete, a renomeação de uma coluna e uma revisão no texto de confirmação acabam levando três trabalhos distintos para o mesmo arquivo.</p>
+<h2>Onde colocar cada regra</h2>
+<p>Podemos manter o cálculo junto aos dados do pedido e passar o pedido às classes que cuidam da gravação e da confirmação. O exemplo mostra as assinaturas dos métodos de cada classe. As reticências representam suas implementações.</p>
+<div class="code-block">
+<div class="code-header">
+  <span class="code-lang">java</span>
+  <button class="copy-btn" title="Copiar código" onclick="copyCode(this)">
+    <span class="icon-copy"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span>
+    <span class="icon-check" style="display:none"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+  </button>
+</div>
+<pre><code class="hljs language-java"><span class="code-line"><span class="hljs-comment">// Respeitando SRP</span></span><span class="code-line"><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">Pedido</span> {</span><span class="code-line">    <span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">calcularTotal</span><span class="hljs-params">()</span> { ... }</span><span class="code-line">}</span><span class="code-line">&#8203;</span><span class="code-line"><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">PedidoRepository</span> {</span><span class="code-line">    <span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">salvar</span><span class="hljs-params">(Pedido pedido)</span> { ... }</span><span class="code-line">}</span><span class="code-line">&#8203;</span><span class="code-line"><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">NotificacaoService</span> {</span><span class="code-line">    <span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">enviarConfirmacao</span><span class="hljs-params">(Pedido pedido)</span> { ... }</span><span class="code-line">}</span></code></pre>
+</div>
+<p>Agora, ao renomear uma coluna, você ajusta a gravação em <code>PedidoRepository.salvar(pedido)</code>. Ao trocar o assunto do e-mail, você abre <code>NotificacaoService.enviarConfirmacao(pedido)</code>. O fluxo de finalização coordena essas chamadas e só solicita a confirmação depois que a gravação termina com sucesso.</p>
+<h2>Como testar a mudança no frete</h2>
+<p>A expressão “acima de R$ 200” define um limite preciso. Monte um pedido com R$ 200,00 em produtos e frete de R$ 15,00. O total esperado é R$ 215,00. Depois, aumente o valor dos produtos para R$ 200,01. Com a isenção, o total esperado passa a ser R$ 200,01.</p>
+<p>Nos dois casos, o teste exercita o cálculo de <code>Pedido</code> e confere o total resultante. Ele pode rodar sem conexão com o banco e sem credenciais de e-mail. Essa é uma forma concreta de avaliar a separação: para verificar uma regra de preço, basta preparar os dados que influenciam o preço.</p>
+</article>
+        </main>
+<footer><a class="brand" href="../../index.html#introduction"><svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="10" fill="#ffffff"></rect><path d="M13 30 V10" fill="none" stroke="#000000" stroke-width="3" stroke-linecap="round"></path><circle cx="19.5" cy="9.5" r="1.5" fill="#000000"></circle><circle cx="24.1" cy="11.4" r="1.9" fill="#000000"></circle><circle cx="26" cy="16" r="2.4" fill="#000000"></circle><circle cx="24.1" cy="20.6" r="1.9" fill="#000000"></circle><circle cx="19.5" cy="22.5" r="1.5" fill="#000000"></circle></svg>
+<span>paschoalick</span></a><nav aria-label="Rodapé"><a href="../index.html">Artigos</a><a href="https://github.com/moises-paschoalick">GitHub</a><a href="mailto:moisescomp@gmail.com">Contato</a></nav></footer>
+    </div>
+<script>
+function copyCode(btn) {
+    const block = btn.closest('.code-block');
+    const lines = block.querySelectorAll('.code-line');
+    const code = Array.from(lines).map(l => l.textContent).join('\n').replace(/​/g, '');
+    navigator.clipboard.writeText(code).then(() => {
+        btn.querySelector('.icon-copy').style.display = 'none';
+        btn.querySelector('.icon-check').style.display = '';
+        setTimeout(() => {
+            btn.querySelector('.icon-copy').style.display = '';
+            btn.querySelector('.icon-check').style.display = 'none';
+        }, 2000);
+    });
+}
+</script>
+</body>
+</html>

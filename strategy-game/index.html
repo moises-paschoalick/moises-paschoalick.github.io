@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Strategy Game — Aprenda com o Erro do TaxCalculator</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+  <link rel="stylesheet" href="styles/game.css">
+</head>
+<body>
+
+  <header class="game-header">
+    <span class="rule-of-gold">
+      Muitos IFs? → Comportamentos diferentes? → Troca em runtime? → <strong>Strategy</strong>
+    </span>
+  </header>
+
+  <div class="game-layout">
+
+    <nav class="game-sidebar">
+      <div class="sidebar-title">Modos</div>
+      <ul class="mode-list" id="modeList">
+        <li class="mode-item" data-mode="home">🏠 Início</li>
+        <li class="mode-item" data-mode="code-evolution">📈 Evolução do Código</li>
+        <li class="mode-item" data-mode="context-error">⚠️ O Erro do Context</li>
+        <li class="mode-item" data-mode="quiz">❓ Quiz de Papéis</li>
+        <li class="mode-item" data-mode="diagram">🗺️ Diagrama Interativo</li>
+        <li class="mode-item" data-mode="flashcards">🃏 Flashcards</li>
+        <li class="mode-item" data-mode="drag-drop">🖱️ Arrastar e Soltar</li>
+        <li class="mode-item" data-mode="error-hunt">🔍 Caça aos Erros</li>
+        <li class="mode-item" data-mode="sprint-sim">🏃 Simulador de Sprints</li>
+        <li class="mode-item" data-mode="interview">🎤 Modo Entrevista</li>
+      </ul>
+    </nav>
+
+    <main class="game-main" id="gameMain">
+      <!-- conteúdo renderizado aqui pelo game.js -->
+    </main>
+
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+  <!-- spaced-review e game.js carregam antes — mode files dependem de Game.register -->
+  <script src="js/spaced-review.js"></script>
+  <script src="js/game.js"></script>
+  <!-- conteúdo -->
+  <script src="content/code-scenarios.js"></script>
+  <script src="content/quiz-questions.js"></script>
+  <script src="content/flashcards.js"></script>
+  <!-- modos — chamam Game.register() -->
+  <script src="js/modes/code-evolution.js"></script>
+  <script src="js/modes/context-error.js"></script>
+  <script src="js/modes/quiz.js"></script>
+  <script src="js/modes/diagram.js"></script>
+  <script src="js/modes/flashcards.js"></script>
+  <script src="js/modes/drag-drop.js"></script>
+  <script src="js/modes/error-hunt.js"></script>
+  <script src="js/modes/sprint-sim.js"></script>
+  <script src="js/modes/interview.js"></script>
+</body>
+</html>
