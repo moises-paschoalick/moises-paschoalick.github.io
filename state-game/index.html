@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>State Game — Aprenda com o Pedido que Quebra em Silêncio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+  <link rel="stylesheet" href="styles/game.css">
+  <link rel="stylesheet" href="../styles/games.css">
+</head>
+<body>
+<header class="site-header"><div class="bar-inner"><a class="brand" href="../index.html#introduction"><svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="10" fill="#ffffff"></rect><path d="M13 30 V10" fill="none" stroke="#000000" stroke-width="3" stroke-linecap="round"></path><circle cx="19.5" cy="9.5" r="1.5" fill="#000000"></circle><circle cx="24.1" cy="11.4" r="1.9" fill="#000000"></circle><circle cx="26" cy="16" r="2.4" fill="#000000"></circle><circle cx="24.1" cy="20.6" r="1.9" fill="#000000"></circle><circle cx="19.5" cy="22.5" r="1.5" fill="#000000"></circle></svg>
+<span>paschoalick</span></a><nav aria-label="Principal"><a href="../index.html#introduction">Portfólio</a><a href="../patterns/index.html">Design Patterns</a></nav></div></header>
+
+  <header class="game-header">
+    <span class="rule-of-gold">
+      Objeto muda de comportamento? → Transições controladas? → Estado protege a si mesmo? → <strong>State</strong>
+    </span>
+  </header>
+
+  <div class="game-layout">
+
+    <nav class="game-sidebar">
+      <div class="sidebar-title">Modos</div>
+      <ul class="mode-list" id="modeList">
+        <li class="mode-item" data-mode="home">🏠 Início</li>
+        <li class="mode-item" data-mode="string-problem">⚠️ O Problema do String</li>
+        <li class="mode-item" data-mode="order-simulator">🎮 Simulador de Pedido</li>
+        <li class="mode-item" data-mode="diagram">🗺️ Diagrama UML</li>
+        <li class="mode-item" data-mode="drag-drop">🖱️ Arrastar e Soltar</li>
+        <li class="mode-item" data-mode="error-hunt">🔍 Caça ao Erro</li>
+        <li class="mode-item" data-mode="flashcards">🃏 Flashcards</li>
+        <li class="mode-item" data-mode="interview">🎤 Modo Entrevista</li>
+      </ul>
+    </nav>
+
+    <main class="game-main" id="gameMain">
+      <!-- conteúdo renderizado aqui pelo game.js -->
+    </main>
+
+  </div>
+
+<footer class="game-footer"><a class="brand" href="../index.html#introduction"><svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="10" fill="#ffffff"></rect><path d="M13 30 V10" fill="none" stroke="#000000" stroke-width="3" stroke-linecap="round"></path><circle cx="19.5" cy="9.5" r="1.5" fill="#000000"></circle><circle cx="24.1" cy="11.4" r="1.9" fill="#000000"></circle><circle cx="26" cy="16" r="2.4" fill="#000000"></circle><circle cx="24.1" cy="20.6" r="1.9" fill="#000000"></circle><circle cx="19.5" cy="22.5" r="1.5" fill="#000000"></circle></svg>
+<span>paschoalick</span></a><nav aria-label="Rodapé"><a href="../blog/index.html">Artigos</a><a href="https://github.com/moises-paschoalick">GitHub</a><a href="mailto:moisescomp@gmail.com">Contato</a></nav></footer>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+  <script src="js/spaced-review.js"></script>
+  <script src="js/game.js"></script>
+  <!-- conteúdo -->
+  <script src="content/state-code.js"></script>
+  <script src="content/flashcard-data.js"></script>
+  <script src="content/interview-questions.js"></script>
+  <!-- modos -->
+  <script src="js/modes/string-problem.js"></script>
+  <script src="js/modes/order-simulator.js"></script>
+  <script src="js/modes/diagram.js"></script>
+  <script src="js/modes/drag-drop.js"></script>
+  <script src="js/modes/error-hunt.js"></script>
+  <script src="js/modes/flashcards.js"></script>
+  <script src="js/modes/interview.js"></script>
+</body>
+</html>

@@ -1,49 +1,166 @@
-<!DOCTYPE html>
-<html lang="pt-br">
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moisés Paschoalick | Desenvolvedor back-end Java em Uberlândia</title>
+<meta name="description" content="Desenvolvedor back-end em Uberlândia, com experiência em Java, Spring Boot e Kafka em meios de pagamento e bancos digitais. Conheça meu currículo e o Agent Server.">
+<link rel="canonical" href="https://moises-paschoalick.github.io/">
+<meta property="og:title" content="Moisés Paschoalick | Desenvolvedor back-end Java em Uberlândia">
+<meta property="og:description" content="Desenvolvedor back-end em Uberlândia, com experiência em Java, Spring Boot e Kafka em meios de pagamento e bancos digitais. Conheça meu currículo e o Agent Server.">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://moises-paschoalick.github.io/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfilePage","mainEntity":{"@type":"Person","name":"Moisés Paschoalick","jobTitle":"Desenvolvedor back-end","url":"https://moises-paschoalick.github.io/","email":"moisescomp@gmail.com","sameAs":["https://github.com/moises-paschoalick","https://www.linkedin.com/in/moises-paschoalick"]}}
+</script>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;padding:0 6%;max-width:1130px;background:#fff;color:#141414;font:17px/1.55 Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:5px}
+header,nav,footer,.links{display:flex;align-items:center;gap:1.3em;flex-wrap:wrap}
+header,footer{justify-content:space-between;padding:24px 0;font-size:15px}
+header{border-bottom:1px solid #ced4cd}
+b{font:bold 22px monospace;letter-spacing:-2px}
+.mono{font:600 12px/1.6 monospace;text-transform:uppercase;letter-spacing:.11em;color:#525252}
+article{padding:64px 0 52px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(34px,7vw,80px);line-height:1.15;letter-spacing:-.065em;margin:10px 0 18px}
+p{max-width:610px;color:#525252}
+article p{font-size:19px}
+.links{margin-top:24px;font-size:15px;font-weight:bold}
+.button{padding:10px 18px;background:#171717;color:white;border-radius:7px}
+h2{font-size:25px;letter-spacing:-.04em;margin-bottom:18px}
+section{margin-bottom:44px}
+.feature{position:relative;isolation:isolate;overflow:hidden;padding:clamp(23px,4vw,42px);border-radius:16px;background:#101010;color:white}
+.feature .mono{color:#c2c2c2}
+h3{font-size:38px;letter-spacing:-.05em;margin:6px 0}
+.feature p{color:#dedede;max-width:64ch}
+.feature .button{background:#fff;color:#111}
+.row{display:grid;grid-template-columns:28% 1fr auto;gap:16px;padding:22px 0;border-bottom:1px solid #ced4cd}
+.row strong{letter-spacing:-.03em;font-size:20px}
+footer{border-top:1px solid #ced4cd}
+@media(max-width:720px){.feature p{max-width:none}.row{grid-template-columns:1fr auto;gap:4px}.row p{grid-row:2;grid-column:1/-1}article{padding:38px 0}nav{gap:14px}article p{font-size:17px}}
+.project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.feature{grid-column:1/-1}
+.project-grid .row{display:block;padding:24px;border:1px solid #dedede;border-radius:14px}
+.row p{margin:8px 0 16px}
+.row:hover{background:#f7f7f7}
+a:focus-visible{outline:3px solid #1560a4;outline-offset:4px}
+@media(max-width:720px){.project-grid{grid-template-columns:1fr}}
+.brand{display:inline-flex;align-items:center;gap:10px;font-size:21px;font-weight:650;letter-spacing:-.04em}
+footer{align-items:flex-start;gap:36px;padding-top:40px}
+footer .group{display:grid;gap:7px;font-size:14px}
+footer .group strong{margin-bottom:4px}
+footer small{width:100%;padding-top:15px;border-top:1px solid #ddd}
+#curriculo{max-width:78ch;border-top:1px solid #ddd;padding-top:32px}
+#curriculo h3{font-size:1.3rem;letter-spacing:-.02em;margin:26px 0 8px}
+#curriculo p{margin:8px 0;max-width:100%}
+#curriculo ul{padding-left:1.3em}
+#curriculo li{margin-bottom:.4em}
+</style>
+<header><a class="brand" href="#introduction"><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 40 40" aria-hidden="true">
+<rect x="1" y="1" width="38" height="38" rx="10" fill="#000000"/>
+<path d="M13 30 V10" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+<circle cx="19.5" cy="9.5" r="1.5" fill="#ffffff"/>
+<circle cx="24.1" cy="11.4" r="1.9" fill="#ffffff"/>
+<circle cx="26" cy="16" r="2.4" fill="#ffffff"/>
+<circle cx="24.1" cy="20.6" r="1.9" fill="#ffffff"/>
+<circle cx="19.5" cy="22.5" r="1.5" fill="#ffffff"/>
+</svg>
+<span>paschoalick</span></a><nav><a href="#curriculo">Currículo</a><a href="#projetos">Projetos</a><a href="blog/index.html">Blog</a><a href="#contato">Contato</a></nav></header>
+<main id="introduction">
+<article>
+<div class="mono">Desenvolvedor back-end · Uberlândia, MG</div>
+<h1>Moisés Paschoalick</h1>
+<p>Sou desenvolvedor back-end em Uberlândia. Trabalho com Java, Spring Boot e Kafka em sistemas de meios de pagamento e bancos digitais. No Agent Server, aplico essa experiência à construção de agentes de IA com LangChain4j.</p>
+<div class="links" id="contato"><a class="button" href="https://www.linkedin.com/in/moises-paschoalick">LinkedIn ↗</a><a href="https://github.com/moises-paschoalick">GitHub ↗</a><a href="mailto:moisescomp@gmail.com">E-mail ↗</a></div>
+</article>
+<section id="projetos">
+<h2>Projetos</h2>
+<div class="project-grid">
+<div class="feature">
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Design Patterns Learning Portal</title>
-    <link rel="stylesheet" href="styles/main.css">
-</head>
-
-<body>
-    <div class="app-container">
-        <button class="sidebar-toggle" aria-label="Abrir menu">☰</button>
-        <div class="sidebar-backdrop"></div>
-        <aside class="sidebar">
-            <header class="sidebar-header">
-                <h1>Design Patterns</h1>
-                <p>A Jornada da Evolução</p>
-            </header>
-            <nav id="sidebar-nav" class="sidebar-nav">
-                <!-- Tópicos serão carregados aqui via JS -->
-                <ul id="topic-list"></ul>
-            </nav>
-        </aside>
-
-        <main class="content-area">
-            <div id="content-loader" class="loader" style="display: none;">Carregando...</div>
-            <article id="main-content" class="content">
-                <!-- Conteúdo dinâmico aqui -->
-                <div class="welcome-screen">
-                    <h2>Bem-vindo ao Portal de Design Patterns</h2>
-                    <p>Selecione um tópico no menu lateral para começar sua jornada de aprendizado.</p>
-                </div>
-            </article>
-
-            <footer class="content-footer">
-                <button id="prev-btn" class="nav-btn" disabled>← Anterior</button>
-                <button id="next-btn" class="nav-btn" disabled>Próximo →</button>
-            </footer>
-        </main>
-    </div>
-
-    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-    <script src="js/zoom-controller.js"></script>
-    <script src="js/navigation.js"></script>
-    <script src="js/code-interact.js"></script>
-</body>
-
+<div class="mono">Em destaque · Java 21 / Spring Boot</div>
+<h3>Agent Server</h3>
+<p>O Agent Server permite hospedar assistentes de IA e conversar com eles pelo navegador ou Telegram. Implementei em Java, com Spring Boot e LangChain4j, a API que gerencia as conversas, aciona os modelos e coordena as chamadas de ferramentas.</p>
+<div class="links"><a class="button" id="agent-architecture" href="https://moises-paschoalick.github.io/paschoalick-site/architecture.html">Ver arquitetura →</a><a id="agent-docs" href="https://moises-paschoalick.github.io/paschoalick-site/docs/#auditEvents">Consultar API →</a><a href="https://github.com/moises-paschoalick/ai-agent-server">Código no GitHub ↗</a></div>
+</div>
+<a class="row" href="https://moises-paschoalick.github.io/algoview/"><strong>AlgoView</strong><p>Explore algoritmos de busca e ordenação com simulações interativas.</p>↗</a>
+<a class="row" href="https://github.com/moises-paschoalick/ai-java-invoice-aws-textract"><strong>AWS Textract</strong><p>Extraia dados de notas fiscais com Java e reconhecimento de texto.</p>↗</a>
+<a class="row" href="https://github.com/moises-paschoalick/ai-java-sdk-mcp-server"><strong>Servidor MCP</strong><p>Conecte modelos de IA a ferramentas externas com o SDK Java.</p>↗</a>
+</div>
+</section>
+<section><h2>Jogos de Design Patterns</h2>
+<nav><a href="strategy-game/index.html">Strategy — cálculo de impostos →</a>
+<a href="state-game/index.html">State — simulador de pedidos →</a></nav></section>
+<section><h2>Artigos e guias</h2>
+<nav><a href="blog/index.html">Blog →</a><a href="patterns/index.html">Design Patterns →</a><a href="mapa-conhecimento/index.html">Mapa de conhecimento →</a></nav></section>
+<section id="curriculo" aria-labelledby="titulo-curriculo">
+<h2 id="titulo-curriculo">Currículo</h2>
+<p><strong>Moisés Guilherme Paschoalick de Freitas</strong><br>Desenvolvedor Back-End | Java | Microsserviços | Kafka | IA aplicada</p>
+<p>Uberlândia, MG · <a href="mailto:moisescomp@gmail.com">moisescomp@gmail.com</a></p>
+<h3>Formação acadêmica</h3>
+<p>Bacharelado em Sistemas de Informação, Centro Universitário Una de Uberlândia</p>
+<p>Conclusão do curso em 25/12/2022; colação de grau em 02/03/2023</p>
+<h3>Resumo</h3>
+<p>Desenvolvedor back-end com experiência em Java 17+, Spring Boot e arquitetura de microsserviços, atuando em sistemas distribuídos de alto volume no setor de meios de pagamento e bancos digitais. Atuação com mensageria (Kafka, AWS SQS), bancos SQL/NoSQL, CI/CD e Kubernetes na AWS, e experiência prática com IA aplicada (RAG, LLMs e agentes).</p>
+<h3>Experiência profissional</h3>
+<p>Grupo Onnitech (antiga Seven Tech Brasil): fev/2022 a atual</p>
+<p>Prestação de serviços como pessoa jurídica.</p>
+<p>Desenvolvedor Back-End, Onnipro: 2023 a atual</p>
+<ul>
+<li>Projetos para grandes clientes, como a Alelo (cartão de benefícios Alelo Pod)</li>
+<li>APIs REST em Java 17 e Spring Boot (microsserviços)</li>
+<li>Mensageria com Kafka e AWS SQS; integração com MongoDB, PostgreSQL e Redis</li>
+<li>CDC (Change Data Capture) com Debezium</li>
+<li>Deploy em Kubernetes (EKS) na AWS; CI/CD com Jenkins e ArgoCD; observabilidade com Grafana e Loki</li>
+</ul>
+<p><strong>DevOps Engineer, Onnibank / Onnipro: 2022 a 2023</strong></p>
+<ul>
+<li>Pipelines de CI/CD com Jenkins e deploy contínuo com ArgoCD</li>
+<li>Infraestrutura em Kubernetes e AWS (EC2, EKS, S3)</li>
+</ul>
+<h3>Experiências anteriores</h3>
+<ul>
+<li>WebAula (Belo Horizonte - MG), Desenvolvedor de Software Pleno IV, mar/2011 a jan/2013: desenvolvimento de plataforma de educação a distância com Java, JavaScript, jQuery e ActionScript</li>
+<li>Sistema Educacional Brasileiro (COC / SEB), Desenvolvedor de Software, 2004 a 2009: desenvolvimento web e desktop, modelagem de dados</li>
+<li>Sorte Online (São Paulo - SP), Desenvolvedor de Software, 2003 a 2004: plataforma de e-commerce</li>
+<li>Colégio Nacional, Desenvolvedor de Software, 2001 a 2003: desenvolvimento web com ASP.NET e SQL Server</li>
+</ul>
+<h3>Cursos e certificações</h3>
+<ul>
+<li>Oracle: Generative AI</li>
+<li>AWS Cloud Computing (curso livre)</li>
+<li>Atividades de extensão na graduação (393 h), incluindo Trilha Engenheiro IA Microsoft (Azure Cloud AI), Programação Orientada a Objetos com Java, Acampamento Python e Maratona de Programação</li>
+</ul>
+<h3>Conhecimentos técnicos</h3>
+<ul>
+<li>Back-end: Java 17+, Spring Boot, APIs REST, microsserviços, SOLID</li>
+<li>Mensageria e dados: Kafka, AWS SQS, PostgreSQL, MongoDB, Redis, Debezium</li>
+<li>DevOps e nuvem: Docker, Kubernetes, Jenkins, ArgoCD, AWS (EKS, EC2, S3), Grafana, Loki</li>
+<li>IA aplicada: RAG com Spring AI, agentes com OpenAI, LangChain4j, MCP</li>
+</ul>
+</section>
+</main>
+<footer>
+<div><a class="brand" href="#introduction"><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 40 40" aria-hidden="true">
+<rect x="1" y="1" width="38" height="38" rx="10" fill="#000000"/>
+<path d="M13 30 V10" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+<circle cx="19.5" cy="9.5" r="1.5" fill="#ffffff"/>
+<circle cx="24.1" cy="11.4" r="1.9" fill="#ffffff"/>
+<circle cx="26" cy="16" r="2.4" fill="#ffffff"/>
+<circle cx="24.1" cy="20.6" r="1.9" fill="#ffffff"/>
+<circle cx="19.5" cy="22.5" r="1.5" fill="#ffffff"/>
+</svg>
+<span>paschoalick</span></a><p>Desenvolvimento de software · Uberlândia, MG</p></div>
+<div class="group"><strong>Projetos</strong><a href="#projetos">Todos os projetos</a><a href="https://github.com/moises-paschoalick/ai-agent-server">Agent Server</a></div>
+<div class="group"><strong>Recursos</strong><a href="blog/index.html">Blog</a><a href="patterns/index.html">Design Patterns</a></div>
+<div class="group"><strong>Contato</strong><a href="https://github.com/moises-paschoalick">GitHub</a><a href="https://www.linkedin.com/in/moises-paschoalick">LinkedIn</a><a href="mailto:moisescomp@gmail.com">E-mail</a></div>
+<small>© 2026 Moisés Paschoalick</small></footer>
+<script>
+if (location.protocol === 'file:' || location.hostname === 'localhost') {
+  document.getElementById('agent-architecture').href = 'http://localhost:8765/architecture.html';
+  document.getElementById('agent-docs').href = 'http://localhost:8765/docs/#auditEvents';
+}
+</script>
 </html>

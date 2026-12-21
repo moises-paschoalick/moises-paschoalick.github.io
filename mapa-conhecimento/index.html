@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mapa de conhecimento | Moisés Paschoalick</title>
+<meta name="description" content="Explore os projetos de Moisés Paschoalick por tecnologia e assunto, de Java e MCP a algoritmos e sistemas distribuídos.">
+<link rel="stylesheet" href="../blog/styles/blog.css">
+<style>
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+button{font:inherit;font-size:.9rem;padding:6px 14px;border:1px solid #bbb;border-radius:24px;background:white;cursor:pointer}
+button[aria-pressed=true]{background:#111;color:white;border-color:#111}
+.post-list{margin-top:18px}.post-list a{color:inherit}.post-list strong{font-size:1.3rem}.post-list small{color:#515151}
+</style></head><body><header class="site-header"><div class="bar-inner"><a class="brand" href="../index.html#introduction"><svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="10" fill="#ffffff"></rect><path d="M13 30 V10" fill="none" stroke="#000000" stroke-width="3" stroke-linecap="round"></path><circle cx="19.5" cy="9.5" r="1.5" fill="#000000"></circle><circle cx="24.1" cy="11.4" r="1.9" fill="#000000"></circle><circle cx="26" cy="16" r="2.4" fill="#000000"></circle><circle cx="24.1" cy="20.6" r="1.9" fill="#000000"></circle><circle cx="19.5" cy="22.5" r="1.5" fill="#000000"></circle></svg>
+<span>paschoalick</span></a><nav aria-label="Principal"><a href="../index.html#introduction">Portfólio</a><a href="../blog/index.html">Blog</a></nav></div></header><div class="page"><main><h1>Mapa de conhecimento</h1>
+<p>Explore uma seleção dos meus projetos por tecnologia ou assunto. Cada cartão abre o repositório no GitHub.</p>
+<div role="group" aria-label="Filtrar por tag" class="filters"><button type="button" aria-pressed="true">Todos</button> <button type="button" aria-pressed="false">AWS</button> <button type="button" aria-pressed="false">Algoritmos</button> <button type="button" aria-pressed="false">Documentos</button> <button type="button" aria-pressed="false">IA</button> <button type="button" aria-pressed="false">Java</button> <button type="button" aria-pressed="false">JavaScript</button> <button type="button" aria-pressed="false">LangChain4j</button> <button type="button" aria-pressed="false">MCP</button> <button type="button" aria-pressed="false">Mobile</button> <button type="button" aria-pressed="false">Resiliência</button> <button type="button" aria-pressed="false">Spring Boot</button> <button type="button" aria-pressed="false">TypeScript</button> <button type="button" aria-pressed="false">Web</button> </div><p id="count" aria-live="polite">7 projetos</p>
+<ul class="post-list"><li data-tags="Java|IA|Spring Boot|LangChain4j"><a href="https://github.com/moises-paschoalick/ai-agent-server"><strong>Agent Server</strong><p>Servidor para executar assistentes de IA e integrar modelos por API.</p><small>Java · IA · Spring Boot · LangChain4j</small></a></li>
+<li data-tags="Java|IA|MCP"><a href="https://github.com/moises-paschoalick/ai-java-sdk-mcp-server"><strong>Servidor MCP em Java</strong><p>Implementação de um servidor MCP com o SDK Java.</p><small>Java · IA · MCP</small></a></li>
+<li data-tags="JavaScript|IA|MCP"><a href="https://github.com/moises-paschoalick/ai-agent-with-mcp"><strong>Agentes com MCP</strong><p>Playground para conectar modelos de linguagem a recursos externos.</p><small>JavaScript · IA · MCP</small></a></li>
+<li data-tags="Java|AWS|Documentos"><a href="https://github.com/moises-paschoalick/ai-java-invoice-aws-textract"><strong>Extração de notas fiscais</strong><p>Leitura de documentos fiscais com AWS Textract.</p><small>Java · AWS · Documentos</small></a></li>
+<li data-tags="Java|Spring Boot|Resiliência"><a href="https://github.com/moises-paschoalick/java-spring-resilence4j-circuit-breaker"><strong>Circuit Breaker</strong><p>Estudo de tolerância a falhas com Spring Boot e Resilience4j.</p><small>Java · Spring Boot · Resiliência</small></a></li>
+<li data-tags="TypeScript|Web|Mobile"><a href="https://github.com/moises-paschoalick/semana-devsuperior-sds2-dsdeliver"><strong>DS Deliver</strong><p>Aplicação web e mobile para pedidos e entregas.</p><small>TypeScript · Web · Mobile</small></a></li>
+<li data-tags="JavaScript|Web|Algoritmos"><a href="https://github.com/moises-paschoalick/algoview"><strong>AlgoView</strong><p>Simuladores interativos de busca e ordenação.</p><small>JavaScript · Web · Algoritmos</small></a></li></ul></main><footer><a class="brand" href="../index.html#introduction"><svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="10" fill="#ffffff"></rect><path d="M13 30 V10" fill="none" stroke="#000000" stroke-width="3" stroke-linecap="round"></path><circle cx="19.5" cy="9.5" r="1.5" fill="#000000"></circle><circle cx="24.1" cy="11.4" r="1.9" fill="#000000"></circle><circle cx="26" cy="16" r="2.4" fill="#000000"></circle><circle cx="24.1" cy="20.6" r="1.9" fill="#000000"></circle><circle cx="19.5" cy="22.5" r="1.5" fill="#000000"></circle></svg>
+<span>paschoalick</span></a><nav aria-label="Rodapé"><a href="../blog/index.html">Artigos</a><a href="https://github.com/moises-paschoalick">GitHub</a><a href="mailto:moisescomp@gmail.com">Contato</a></nav></footer></div>
+<script>
+const filters = document.querySelector('.filters');
+filters.addEventListener('click', event => {
+  const button = event.target.closest('button');
+  if (!button) return;
+  const tag = button.textContent;
+  let count = 0;
+  for (const card of document.querySelectorAll('[data-tags]')) {
+    card.hidden = tag !== 'Todos' && !card.dataset.tags.split('|').includes(tag);
+    if (!card.hidden) count++;
+  }
+  for (const option of filters.querySelectorAll('button')) option.setAttribute('aria-pressed', String(option === button));
+  document.querySelector('#count').textContent = count + (count === 1 ? ' projeto' : ' projetos');
+});
+</script></body></html>

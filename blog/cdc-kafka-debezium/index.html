@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Captura de Mudanças em Banco de Dados com CDC, Kafka Connect e Debezium — Moisés Paschoalick</title>
+    <meta name="description" content="Como capturar alterações em tempo real no banco de dados usando CDC, Kafka Connect e Debezium — sem sobrecarregar sua aplicação.">
+    <meta property="og:title" content="Captura de Mudanças em Banco de Dados com CDC, Kafka Connect e Debezium">
+    <meta property="og:description" content="Como capturar alterações em tempo real no banco de dados usando CDC, Kafka Connect e Debezium — sem sobrecarregar sua aplicação.">
+    <meta property="og:type" content="article">
+    <link rel="stylesheet" href="../styles/blog.css">
+</head>
+<body>
+    <header class="site-header"><div class="bar-inner"><a class="brand" href="../../index.html#introduction"><svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="10" fill="#ffffff"></rect><path d="M13 30 V10" fill="none" stroke="#000000" stroke-width="3" stroke-linecap="round"></path><circle cx="19.5" cy="9.5" r="1.5" fill="#000000"></circle><circle cx="24.1" cy="11.4" r="1.9" fill="#000000"></circle><circle cx="26" cy="16" r="2.4" fill="#000000"></circle><circle cx="24.1" cy="20.6" r="1.9" fill="#000000"></circle><circle cx="19.5" cy="22.5" r="1.5" fill="#000000"></circle></svg>
+<span>paschoalick</span></a><nav aria-label="Principal"><a href="../../index.html#introduction">Portfólio</a><a href="../index.html">Blog</a></nav></div></header>
+    <div class="page">
+
+        <main>
+            <header class="post-header">
+                <h1>Captura de Mudanças em Banco de Dados com CDC, Kafka Connect e Debezium</h1>
+                <div class="post-meta">
+                    <span>08 de novembro de 2024</span>
+                    <span class="tag">debezium</span><span class="tag">kafka</span><span class="tag">cdc</span><span class="tag">banco-de-dados</span>
+                </div>
+            </header>
+
+            <article class="post-content">
+                <h2>O problema: Como lidar com mudanças de dados em tempo real?</h2>
+<p>Imagine um sistema monolítico fechado, onde alterações são complexas e desafiadoras. Nesse cenário, a captura de dados para integração com outros sistemas pode ser um processo inviável.</p>
+<p>Em sistemas modernos, a integração de dados em tempo real entre diferentes fontes é um grande desafio. A <strong>detecção</strong> e <strong>propagação</strong> de <strong>alterações</strong> nos bancos de dados para outras plataformas ou aplicações é essencial para manter a consistência e a sincronização das informações.</p>
+<h3>Problemas de Consultas Regulares</h3>
+<p><strong>Desempenho:</strong> Consultas frequentes sobrecarregam o banco de dados, afetando a performance de outras operações críticas.</p>
+<p><strong>Eficiência:</strong> Verificações recorrentes consomem mais recursos e podem não detectar todas as alterações, especialmente em grandes bancos de dados.</p>
+<h3>Soluções Alternativas: Leitura de Logs de Transação</h3>
+<p>Uma abordagem mais eficiente seria utilizar leitores de logs que monitoram diretamente os arquivos de log de transação do banco de dados. Esses logs são projetados para backup e recuperação e são uma fonte confiável para capturar todas as <strong>alterações</strong>, incluindo <strong>exclusões</strong> de registros.</p>
+<p><strong>Por que utilizar logs de transação?</strong></p>
+<p><strong>Confiabilidade:</strong> Captura todas as alterações de forma consistente.</p>
+<p><strong>Desempenho:</strong> Minimiza a carga no banco de dados de origem, já que a leitura é feita em arquivos de log.</p>
+<hr>
+<h2>Conceitos de CDC e ETL: A base da integração de dados</h2>
+<h3>CDC (Change Data Capture)</h3>
+<p><strong>O processo de captura dos dados que sofreu alguma alteração.</strong></p>
+<p>CDC — Change Data Capture, ou Captura de Dados de Mudança, é uma metodologia que detecta alterações em tabelas ou bancos de dados e as propaga para sistemas de destino. A principal vantagem é a captura em tempo real das operações de inserção, atualização e exclusão, permitindo a sincronização imediata entre os sistemas.</p>
+<blockquote>
+<p>O Debezium é um tipo de CDC.</p>
+</blockquote>
+<h3>ETL (Extract, Transform, Load)</h3>
+<p>ETL é um processo amplamente conhecido no mundo da análise de dados e big data. Ele envolve a <strong>extração</strong> de dados de diversas fontes, sua <strong>transformação</strong> para adequação às necessidades de destino e o <strong>carregamento</strong> em um sistema de armazenamento ou análise.</p>
+<blockquote>
+<p>O sistema que receberá os dados do Kafka desempenhará o papel de um processo ETL.</p>
+</blockquote>
+<hr>
+<h2>Kafka Connect: O Conector Universal</h2>
+<p><strong>Kafka Connect</strong> é um framework de integração que permite conectar o Apache Kafka a diferentes sistemas de maneira escalável e distribuída. Ele é ideal para pipelines de dados contínuos, capturando e entregando eventos em tempo real.</p>
+<p><img src="../images/traffic-router-architecture.png" alt="Arquitetura com Traffic Router, serviços e sincronização de dados"></p>
+<p><strong>Sink data</strong> é um outro Kafka Connect que vai &quot;despejar o fluxo&quot; (sink) de dados em um sistema. Não é obrigatório ter esse outro conector — você pode criar um microsserviço que &quot;escuta&quot; o tópico do Kafka diretamente.</p>
+<p><em>Lembre-se de que, à medida que mais conectores são criados, a complexidade aumenta, assim como a chance de um conector perder a conexão.</em></p>
+<p><strong>Por que usar Kafka Connect?</strong></p>
+<p><strong>Simplicidade:</strong> Reduz o esforço de desenvolvimento ao integrar diferentes fontes de dados.</p>
+<p><strong>Escalabilidade:</strong> Suporta altos volumes de dados de forma eficiente.</p>
+<hr>
+<h2>Debezium: Captura de Mudança em Tempo Real</h2>
+<p>Debezium é uma plataforma de CDC open-source que se integra ao Kafka Connect para monitorar bancos de dados como MySQL, PostgreSQL, MongoDB, entre outros. Ele lê os logs de transações do banco e envia eventos ao Kafka, propagando as mudanças para consumidores downstream.</p>
+<h3>Resumo para Preguiçosos :-)</h3>
+<p><strong>O princípio básico do Debezium:</strong> Software (plataforma distribuída) que fica &quot;ouvindo&quot; as mudanças que têm no banco de dados e replica essa mudança em outro sistema.</p>
+<p><strong>Vantagens do Debezium:</strong></p>
+<ul>
+<li>Detecção de eventos em tempo real</li>
+<li>Compatibilidade com múltiplos bancos de dados</li>
+<li>Alta disponibilidade e resiliência</li>
+</ul>
+<p><strong>Como ela funciona?</strong> O Debezium monitora bancos de dados em tempo real via <strong>arquivos de log</strong>, permitindo que aplicativos transmitam alterações de linhas na ordem de confirmação.</p>
+<p><strong>Por que foi criado?</strong> Simplificar, retirar a funcionalidade de monitorar o banco da aplicação. Não criar um sistema para replicar essas mudanças do banco.</p>
+<p><strong>Quem criou?</strong> <strong>Red Hat</strong> — é um projeto open-source construído sobre o <strong>Apache Kafka</strong>.</p>
+<p><strong>Conectores disponíveis:</strong></p>
+<ul>
+<li>MongoDB</li>
+<li>MySQL</li>
+<li>PostgreSQL</li>
+<li>Cassandra e etc.</li>
+</ul>
+<hr>
+<h2>Hands-on: Criando uma Pipeline de CDC com Kafka Connect e Debezium</h2>
+<h3>Pré-requisitos</h3>
+<ul>
+<li>Docker</li>
+<li>DBeaver</li>
+<li>Editor (VSCode)</li>
+</ul>
+<h3>Passo 1: Criar o diretório e arquivo compose.yaml</h3>
+<div class="code-block">
+<div class="code-header">
+  <span class="code-lang">bash</span>
+  <button class="copy-btn" title="Copiar código" onclick="copyCode(this)">
+    <span class="icon-copy"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span>
+    <span class="icon-check" style="display:none"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+  </button>
+</div>
+<pre><code class="hljs language-bash"><span class="code-line"><span class="hljs-built_in">mkdir</span> debezium</span><span class="code-line"><span class="hljs-built_in">cd</span> debezium</span><span class="code-line"><span class="hljs-built_in">touch</span> docker-compose.yaml</span><span class="code-line">code .</span></code></pre>
+</div><p><strong>Containers gerados pelo docker compose:</strong></p>
+<ul>
+<li>DB Postgres</li>
+<li>Kafka / Zookeeper</li>
+<li>Kafdrop (UI para visualizar os tópicos do Kafka)</li>
+<li>Kafka Connect — Debezium</li>
+<li>kafka-connect-ui (UI para interagir com a API do Debezium)</li>
+</ul>
+<h3>Passo 2: docker-compose.yaml</h3>
+<div class="code-block">
+<div class="code-header">
+  <span class="code-lang">yaml</span>
+  <button class="copy-btn" title="Copiar código" onclick="copyCode(this)">
+    <span class="icon-copy"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span>
+    <span class="icon-check" style="display:none"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+  </button>
+</div>
+<pre><code class="hljs language-yaml"><span class="code-line"><span class="hljs-attr">version:</span> <span class="hljs-string">&#x27;1&#x27;</span></span><span class="code-line"><span class="hljs-attr">name:</span> <span class="hljs-string">&#x27;kafka-debezium&#x27;</span></span><span class="code-line">&#8203;</span><span class="code-line"><span class="hljs-attr">services:</span></span><span class="code-line">  <span class="hljs-attr">postgres:</span></span><span class="code-line">    <span class="hljs-attr">image:</span> <span class="hljs-string">postgres</span></span><span class="code-line">    <span class="hljs-attr">container_name:</span> <span class="hljs-string">postgres</span></span><span class="code-line">    <span class="hljs-attr">hostname:</span> <span class="hljs-string">postgres</span></span><span class="code-line">    <span class="hljs-attr">ports:</span></span><span class="code-line">      <span class="hljs-bullet">-</span> <span class="hljs-number">5432</span><span class="hljs-string">:5432</span></span><span class="code-line">    <span class="hljs-attr">volumes:</span></span><span class="code-line">      <span class="hljs-bullet">-</span> <span class="hljs-string">./data:/var/lib/postgresql/data</span></span><span class="code-line">    <span class="hljs-attr">expose:</span></span><span class="code-line">      <span class="hljs-bullet">-</span> <span class="hljs-number">5432</span></span><span class="code-line">    <span class="hljs-attr">environment:</span></span><span class="code-line">      <span class="hljs-attr">POSTGRES_USER:</span> <span class="hljs-string">postgres</span></span><span class="code-line">      <span class="hljs-attr">POSTGRES_PASSWORD:</span> <span class="hljs-number">1234567</span></span><span class="code-line">  </span><span class="code-line">  <span class="hljs-attr">zookeeper:</span></span><span class="code-line">    <span class="hljs-attr">image:</span> <span class="hljs-string">confluentinc/cp-zookeeper:latest</span></span><span class="code-line">    <span class="hljs-attr">container_name:</span> <span class="hljs-string">zookeeper</span></span><span class="code-line">    <span class="hljs-attr">hostname:</span> <span class="hljs-string">zookeeper</span></span><span class="code-line">    <span class="hljs-attr">ports:</span></span><span class="code-line">      <span class="hljs-bullet">-</span> <span class="hljs-number">2181</span><span class="hljs-string">:2181</span></span><span class="code-line">    <span class="hljs-attr">expose:</span></span><span class="code-line">      <span class="hljs-bullet">-</span> <span class="hljs-number">2181</span></span><span class="code-line">    <span class="hljs-attr">environment:</span></span><span class="code-line">      <span class="hljs-attr">ZOOKEEPER_CLIENT_PORT:</span> <span class="hljs-number">2181</span></span><span class="code-line">      <span class="hljs-attr">ZOOKEEPER_TICK_TIME:</span> <span class="hljs-number">2000</span></span><span class="code-line">&#8203;</span><span class="code-line">  <span class="hljs-attr">kafka:</span></span><span class="code-line">    <span class="hljs-attr">image:</span> <span class="hljs-string">confluentinc/cp-kafka:latest</span></span><span class="code-line">    <span class="hljs-attr">hostname:</span> <span class="hljs-string">kafka</span></span><span class="code-line">    <span class="hljs-attr">container_name:</span> <span class="hljs-string">kafka</span></span><span class="code-line">    <span class="hljs-attr">depends_on:</span></span><span class="code-line">      <span class="hljs-bullet">-</span> <span class="hljs-string">zookeeper</span></span><span class="code-line">    <span class="hljs-attr">ports:</span></span><span class="code-line">      <span class="hljs-bullet">-</span> <span class="hljs-number">9092</span><span class="hljs-string">:9092</span></span><span class="code-line">    <span class="hljs-attr">links:</span></span><span class="code-line">     <span class="hljs-bullet">-</span> <span class="hljs-string">zookeeper</span></span><span class="code-line">    <span class="hljs-attr">expose:</span></span><span class="code-line">      <span class="hljs-bullet">-</span> <span class="hljs-number">9092</span></span><span class="code-line">      <span class="hljs-bullet">-</span> <span class="hljs-number">9999</span></span><span class="code-line">      <span class="hljs-bullet">-</span> <span class="hljs-number">19092</span></span><span class="code-line">      <span class="hljs-bullet">-</span> <span class="hljs-number">29092</span></span><span class="code-line">    <span class="hljs-attr">environment:</span></span><span class="code-line">      <span class="hljs-attr">KAFKA_BROKER_ID:</span> <span class="hljs-number">1</span></span><span class="code-line">      <span class="hljs-attr">KAFKA_ZOOKEEPER_CONNECT:</span> <span class="hljs-string">zookeeper:2181</span></span><span class="code-line">      <span class="hljs-attr">KAFKA_ADVERTISED_LISTENERS:</span> <span class="hljs-string">PLAINTEXT://kafka:9092,PLAINTEXT_HOST://localhost:29092</span></span><span class="code-line">      <span class="hljs-attr">KAFKA_LISTENER_SECURITY_PROTOCOL_MAP:</span> <span class="hljs-string">PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT</span></span><span class="code-line">      <span class="hljs-attr">KAFKA_INTER_BROKER_LISTENER_NAME:</span> <span class="hljs-string">PLAINTEXT</span></span><span class="code-line">      <span class="hljs-attr">KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR:</span> <span class="hljs-number">1</span></span><span class="code-line">      <span class="hljs-attr">KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR:</span> <span class="hljs-number">1</span></span><span class="code-line">  </span><span class="code-line">  <span class="hljs-attr">kafdrop:</span></span><span class="code-line">    <span class="hljs-attr">container_name:</span> <span class="hljs-string">kafdrop</span></span><span class="code-line">    <span class="hljs-attr">hostname:</span> <span class="hljs-string">kafdrop</span></span><span class="code-line">    <span class="hljs-attr">image:</span> <span class="hljs-string">obsidiandynamics/kafdrop:latest</span></span><span class="code-line">    <span class="hljs-attr">restart:</span> <span class="hljs-string">unless-stopped</span></span><span class="code-line">    <span class="hljs-attr">depends_on:</span></span><span class="code-line">      <span class="hljs-bullet">-</span> <span class="hljs-string">kafka</span></span><span class="code-line">    <span class="hljs-attr">ports:</span></span><span class="code-line">      <span class="hljs-bullet">-</span> <span class="hljs-number">19000</span><span class="hljs-string">:9000</span></span><span class="code-line">    <span class="hljs-attr">environment:</span></span><span class="code-line">      <span class="hljs-attr">KAFKA_BROKERCONNECT:</span> <span class="hljs-string">kafka:9092</span></span><span class="code-line">  </span><span class="code-line">  <span class="hljs-attr">connect-debezium:</span></span><span class="code-line">    <span class="hljs-attr">image:</span> <span class="hljs-string">quay.io/debezium/connect:2.4</span></span><span class="code-line">    <span class="hljs-attr">container_name:</span> <span class="hljs-string">connect-debezium</span></span><span class="code-line">    <span class="hljs-attr">hostname:</span> <span class="hljs-string">connect-debezium</span></span><span class="code-line">    <span class="hljs-attr">restart:</span> <span class="hljs-string">unless-stopped</span></span><span class="code-line">    <span class="hljs-attr">depends_on:</span></span><span class="code-line">      <span class="hljs-bullet">-</span> <span class="hljs-string">kafka</span></span><span class="code-line">    <span class="hljs-attr">ports:</span></span><span class="code-line">      <span class="hljs-bullet">-</span> <span class="hljs-number">8083</span><span class="hljs-string">:8083</span></span><span class="code-line">    <span class="hljs-attr">links:</span></span><span class="code-line">     <span class="hljs-bullet">-</span> <span class="hljs-string">kafka</span></span><span class="code-line">     <span class="hljs-bullet">-</span> <span class="hljs-string">postgres</span></span><span class="code-line">    <span class="hljs-attr">expose:</span></span><span class="code-line">       <span class="hljs-bullet">-</span> <span class="hljs-number">8083</span></span><span class="code-line">    <span class="hljs-attr">environment:</span></span><span class="code-line">      <span class="hljs-bullet">-</span> <span class="hljs-string">BOOTSTRAP_SERVERS=kafka:9092</span></span><span class="code-line">      <span class="hljs-bullet">-</span> <span class="hljs-string">GROUP_ID=1</span></span><span class="code-line">      <span class="hljs-bullet">-</span> <span class="hljs-string">CONFIG_STORAGE_TOPIC=kafka_connect_configs</span></span><span class="code-line">      <span class="hljs-bullet">-</span> <span class="hljs-string">OFFSET_STORAGE_TOPIC=kafka_connect_offsets</span></span><span class="code-line">      <span class="hljs-bullet">-</span> <span class="hljs-string">STATUS_STORAGE_TOPIC=kafka_connect_statuses</span></span><span class="code-line">&#8203;</span><span class="code-line">  <span class="hljs-attr">kafka-connect-ui:</span></span><span class="code-line">    <span class="hljs-attr">image:</span> <span class="hljs-string">landoop/kafka-connect-ui:latest</span></span><span class="code-line">    <span class="hljs-attr">hostname:</span> <span class="hljs-string">kafka-connect-ui</span></span><span class="code-line">    <span class="hljs-attr">container_name:</span> <span class="hljs-string">kafka-connect-ui</span></span><span class="code-line">    <span class="hljs-attr">ports:</span></span><span class="code-line">      <span class="hljs-bullet">-</span> <span class="hljs-number">8000</span><span class="hljs-string">:8000</span></span><span class="code-line">    <span class="hljs-attr">environment:</span></span><span class="code-line">      <span class="hljs-attr">CONNECT_URL:</span> <span class="hljs-string">connect-debezium:8083</span></span><span class="code-line">      <span class="hljs-attr">PROXY:</span> <span class="hljs-string">&#x27;true&#x27;</span></span><span class="code-line">    <span class="hljs-attr">depends_on:</span></span><span class="code-line">      <span class="hljs-bullet">-</span> <span class="hljs-string">connect-debezium</span></span></code></pre>
+</div><h3>Passo 3: Subir os containers</h3>
+<div class="code-block">
+<div class="code-header">
+  <span class="code-lang">bash</span>
+  <button class="copy-btn" title="Copiar código" onclick="copyCode(this)">
+    <span class="icon-copy"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span>
+    <span class="icon-check" style="display:none"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+  </button>
+</div>
+<pre><code class="hljs language-bash"><span class="code-line">docker compose up</span></code></pre>
+</div><p><strong>URLs das ferramentas após o start:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Ferramenta</th>
+<th>URL</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Kafdrop</td>
+<td><a href="http://localhost:19000/">http://localhost:19000/</a></td>
+</tr>
+<tr>
+<td>Kafka Connect UI</td>
+<td><a href="http://localhost:8000/">http://localhost:8000/</a></td>
+</tr>
+<tr>
+<td>Debezium API</td>
+<td><a href="http://localhost:8083/connectors/">http://localhost:8083/connectors/</a></td>
+</tr>
+</tbody></table>
+<h3>Passo 4: Criar a tabela no banco</h3>
+<p>Conecte pelo DBeaver e execute:</p>
+<div class="code-block">
+<div class="code-header">
+  <span class="code-lang">sql</span>
+  <button class="copy-btn" title="Copiar código" onclick="copyCode(this)">
+    <span class="icon-copy"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span>
+    <span class="icon-check" style="display:none"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+  </button>
+</div>
+<pre><code class="hljs language-sql"><span class="code-line"><span class="hljs-keyword">CREATE TABLE</span> tb_sales (</span><span class="code-line">  id int8 generated <span class="hljs-keyword">by</span> <span class="hljs-keyword">default</span> <span class="hljs-keyword">as</span> <span class="hljs-keyword">identity</span>,</span><span class="code-line">  amount float8,</span><span class="code-line">  <span class="hljs-type">date</span> <span class="hljs-type">date</span>,</span><span class="code-line">  deals int4,</span><span class="code-line">  visited int4,</span><span class="code-line">  date_creation <span class="hljs-type">timestamp</span> <span class="hljs-keyword">NOT NULL</span> <span class="hljs-keyword">DEFAULT</span> now(),</span><span class="code-line">  date_modified <span class="hljs-type">timestamp</span> <span class="hljs-keyword">NOT NULL</span> <span class="hljs-keyword">DEFAULT</span> now(),</span><span class="code-line">  <span class="hljs-keyword">PRIMARY KEY</span> (id)</span><span class="code-line">);</span></code></pre>
+</div><p>As colunas de auditoria <code>date_creation</code> e <code>date_modified</code> serão os dados que vamos alterar e visualizar, enviando essas alterações para um tópico no Kafka.</p>
+<h3>Passo 5: Alterar o WAL level</h3>
+<p>No <strong>PostgreSQL</strong>, o parâmetro <strong>WAL level</strong> determina a quantidade de informações gravadas no <strong>Write-Ahead Logging (WAL)</strong>. Para integrar o Debezium, é necessário aumentar o nível para <code>logical</code>:</p>
+<div class="code-block">
+<div class="code-header">
+  <span class="code-lang">sql</span>
+  <button class="copy-btn" title="Copiar código" onclick="copyCode(this)">
+    <span class="icon-copy"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span>
+    <span class="icon-check" style="display:none"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+  </button>
+</div>
+<pre><code class="hljs language-sql"><span class="code-line"><span class="hljs-keyword">SHOW</span> wal_level;</span><span class="code-line"><span class="hljs-keyword">ALTER</span> <span class="hljs-keyword">SYSTEM</span> <span class="hljs-keyword">SET</span> wal_level <span class="hljs-operator">=</span> logical;</span></code></pre>
+</div><p>Após a alteração, reinicie o Postgres:</p>
+<div class="code-block">
+<div class="code-header">
+  <span class="code-lang">bash</span>
+  <button class="copy-btn" title="Copiar código" onclick="copyCode(this)">
+    <span class="icon-copy"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span>
+    <span class="icon-check" style="display:none"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+  </button>
+</div>
+<pre><code class="hljs language-bash"><span class="code-line">docker restart postgres</span></code></pre>
+</div><h3>Passo 6: Criar o conector no Kafka Connect UI</h3>
+<p>Acesse <code>http://localhost:8000/</code> e registre o conector com o payload abaixo:</p>
+<div class="code-block">
+<div class="code-header">
+  <span class="code-lang">json</span>
+  <button class="copy-btn" title="Copiar código" onclick="copyCode(this)">
+    <span class="icon-copy"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span>
+    <span class="icon-check" style="display:none"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+  </button>
+</div>
+<pre><code class="hljs language-json"><span class="code-line"><span class="hljs-punctuation">{</span></span><span class="code-line">  <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;postgres-1&quot;</span><span class="hljs-punctuation">,</span></span><span class="code-line">  <span class="hljs-attr">&quot;connector.class&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;io.debezium.connector.postgresql.PostgresConnector&quot;</span><span class="hljs-punctuation">,</span></span><span class="code-line">  <span class="hljs-attr">&quot;database.user&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;postgres&quot;</span><span class="hljs-punctuation">,</span></span><span class="code-line">  <span class="hljs-attr">&quot;database.dbname&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;postgres&quot;</span><span class="hljs-punctuation">,</span></span><span class="code-line">  <span class="hljs-attr">&quot;topic.creation.default.partitions&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1&quot;</span><span class="hljs-punctuation">,</span></span><span class="code-line">  <span class="hljs-attr">&quot;topic.creation.default.cleanup.policy&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;compact&quot;</span><span class="hljs-punctuation">,</span></span><span class="code-line">  <span class="hljs-attr">&quot;tasks.max&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1&quot;</span><span class="hljs-punctuation">,</span></span><span class="code-line">  <span class="hljs-attr">&quot;database.server.name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;dbezium-sync&quot;</span><span class="hljs-punctuation">,</span></span><span class="code-line">  <span class="hljs-attr">&quot;schema.include.list&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;public&quot;</span><span class="hljs-punctuation">,</span></span><span class="code-line">  <span class="hljs-attr">&quot;schema.history.internal.kafka.bootstrap.servers&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;kafka:9092&quot;</span><span class="hljs-punctuation">,</span></span><span class="code-line">  <span class="hljs-attr">&quot;database.port&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;5432&quot;</span><span class="hljs-punctuation">,</span></span><span class="code-line">  <span class="hljs-attr">&quot;plugin.name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;pgoutput&quot;</span><span class="hljs-punctuation">,</span></span><span class="code-line">  <span class="hljs-attr">&quot;topic.prefix&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;dbezium-sync&quot;</span><span class="hljs-punctuation">,</span></span><span class="code-line">  <span class="hljs-attr">&quot;schema.history.internal.kafka.topic&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;schema-changes.dbezium-sync&quot;</span><span class="hljs-punctuation">,</span></span><span class="code-line">  <span class="hljs-attr">&quot;database.hostname&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;postgres&quot;</span><span class="hljs-punctuation">,</span></span><span class="code-line">  <span class="hljs-attr">&quot;database.password&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1234567&quot;</span><span class="hljs-punctuation">,</span></span><span class="code-line">  <span class="hljs-attr">&quot;topic.creation.default.replication.factor&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1&quot;</span><span class="hljs-punctuation">,</span></span><span class="code-line">  <span class="hljs-attr">&quot;table.include.list&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;public.tb_sales&quot;</span></span><span class="code-line"><span class="hljs-punctuation">}</span></span></code></pre>
+</div><h3>Passo 7: Fazer um insert e visualizar no Kafdrop</h3>
+<div class="code-block">
+<div class="code-header">
+  <span class="code-lang">sql</span>
+  <button class="copy-btn" title="Copiar código" onclick="copyCode(this)">
+    <span class="icon-copy"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span>
+    <span class="icon-check" style="display:none"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+  </button>
+</div>
+<pre><code class="hljs language-sql"><span class="code-line"><span class="hljs-keyword">INSERT INTO</span> tb_sales</span><span class="code-line">(visited, deals, amount, <span class="hljs-type">date</span>, date_creation, date_modified)</span><span class="code-line"><span class="hljs-keyword">VALUES</span> (<span class="hljs-number">83</span>, <span class="hljs-number">66</span>, <span class="hljs-number">5501.0</span>, <span class="hljs-string">&#x27;2023-01-11&#x27;</span>, <span class="hljs-built_in">CURRENT_TIMESTAMP</span>, <span class="hljs-built_in">CURRENT_TIMESTAMP</span>);</span></code></pre>
+</div><p>Acesse o Kafdrop em <code>http://localhost:19000/</code> e veja a mensagem publicada no tópico <code>dbezium-sync.public.tb_sales</code>.</p>
+<hr>
+<h2>Conclusão</h2>
+<p>A integração do <strong>Kafka Connect</strong> com o <strong>Debezium</strong> fornece uma solução robusta e escalável para captura e transmissão de alterações de dados em tempo real. Além disso, é possível expandir essa arquitetura criando um microsserviço para sincronizar os dados e implementar uma camada de transformação, permitindo um processamento mais dinâmico e personalizado dos dados capturados.</p>
+
+            </article>
+        </main>
+<footer><a class="brand" href="../../index.html#introduction"><svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="10" fill="#ffffff"></rect><path d="M13 30 V10" fill="none" stroke="#000000" stroke-width="3" stroke-linecap="round"></path><circle cx="19.5" cy="9.5" r="1.5" fill="#000000"></circle><circle cx="24.1" cy="11.4" r="1.9" fill="#000000"></circle><circle cx="26" cy="16" r="2.4" fill="#000000"></circle><circle cx="24.1" cy="20.6" r="1.9" fill="#000000"></circle><circle cx="19.5" cy="22.5" r="1.5" fill="#000000"></circle></svg>
+<span>paschoalick</span></a><nav aria-label="Rodapé"><a href="../index.html">Artigos</a><a href="https://github.com/moises-paschoalick">GitHub</a><a href="mailto:moisescomp@gmail.com">Contato</a></nav></footer>
+    </div>
+<script>
+function copyCode(btn) {
+    const block = btn.closest('.code-block');
+    const lines = block.querySelectorAll('.code-line');
+    const code = Array.from(lines).map(l => l.textContent).join('\n').replace(/​/g, '');
+    navigator.clipboard.writeText(code).then(() => {
+        btn.querySelector('.icon-copy').style.display = 'none';
+        btn.querySelector('.icon-check').style.display = '';
+        setTimeout(() => {
+            btn.querySelector('.icon-copy').style.display = '';
+            btn.querySelector('.icon-check').style.display = 'none';
+        }, 2000);
+    });
+}
+</script>
+</body>
+</html>

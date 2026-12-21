@@ -1,0 +1,169 @@
+{
+  "owner": "moises-paschoalick",
+  "categories": [
+    {
+      "n": 1,
+      "title": "Lógica de Programação",
+      "desc": "A base de tudo. Aprender a pensar em soluções antes de pensar no código.",
+      "items": [
+        { "label": "Variáveis e Tipos", "repo": "oracle-java-programming" },
+        { "label": "Estruturas de Controle", "repo": "oracle-java-programming" },
+        { "label": "Funções e Escopo", "repo": "curso-javascript-cod3r" },
+        { "label": "Estruturas de Dados", "repo": "estrutura-dados-e-algoritmos" },
+        { "label": "Algoritmos", "repo": "estrutura-dados-e-algoritmos" }
+      ]
+    },
+    {
+      "n": 2,
+      "title": "Estruturas de Dados",
+      "desc": "Saber escolher a estrutura certa para cada problema.",
+      "items": [
+        { "label": "Arrays (Vetores)", "repo": "estrutura-dados-e-algoritmos" },
+        { "label": "Listas (Lists)", "repo": "estrutura-dados-e-algoritmos" },
+        { "label": "Pilhas (Stack)", "repo": "estrutura-dados-e-algoritmos" },
+        { "label": "Filas (Queue)", "repo": "estrutura-dados-e-algoritmos" },
+        { "label": "Hash Tables (Map/Dict)", "repo": "estrutura-dados-e-algoritmos" },
+        { "label": "Árvores (Tree)", "repo": "estrutura-dados-e-algoritmos" },
+        { "label": "Grafos (Graph)", "repo": "estrutura-dados-e-algoritmos" }
+      ]
+    },
+    {
+      "n": 3,
+      "title": "Algoritmos",
+      "desc": "Saber como resolver problemas de forma eficiente.",
+      "items": [
+        { "label": "Ordenação", "repo": "estrutura-dados-e-algoritmos" },
+        { "label": "Busca Linear, Binária", "repo": "estrutura-dados-e-algoritmos" },
+        { "label": "Recursão", "repo": "estrutura-dados-e-algoritmos" },
+        { "label": "Backtracking" },
+        { "label": "Divisão e Conquista" },
+        { "label": "Greedy", "repo": "estrutura-dados-e-algoritmos" },
+        { "label": "Programação Dinâmica" }
+      ]
+    },
+    {
+      "n": 4,
+      "title": "Complexidade",
+      "desc": "Entender o custo das suas soluções.",
+      "items": [
+        { "label": "Notação Big O", "repo": "estrutura-dados-e-algoritmos" },
+        { "label": "Tempo e Espaço", "repo": "estrutura-dados-e-algoritmos" },
+        { "label": "Análise de Algoritmos", "repo": "estrutura-dados-e-algoritmos" },
+        { "label": "Escalabilidade" }
+      ]
+    },
+    {
+      "n": 5,
+      "title": "Arquitetura de Software",
+      "desc": "Saber estruturar sistemas sólidos e escaláveis.",
+      "items": [
+        { "label": "Componentização", "repo": "java-spring-clean-architecture" },
+        { "label": "Separação de Responsabilidades", "repo": "java-spring-clean-architecture" },
+        { "label": "Padrões de Projeto", "href": "../patterns/" },
+        { "label": "SOLID", "repo": "java-with-examples-and-design-patterns" },
+        { "label": "Clean Code", "repo": "java-spring-clean-architecture" },
+        { "label": "Diagramas UML", "href": "../uml-referencia/" }
+      ]
+    },
+    {
+      "n": 6,
+      "title": "Bancos de Dados",
+      "desc": "Entender como dados são armazenados e consultados.",
+      "items": [
+        { "label": "SQL e NoSQL", "repo": "spring-data-jpa-queries-with-sql-and-jpql" },
+        { "label": "Modelagem de Dados", "repo": "algaworks-lives-jpa" },
+        { "label": "Índices" },
+        { "label": "Normalização" },
+        { "label": "Joins", "repo": "spring-data-jpa-queries-with-sql-and-jpql" },
+        { "label": "Transações", "repo": "algaworks-lives-jpa" },
+        { "label": "ACID" }
+      ]
+    },
+    {
+      "n": 7,
+      "title": "Redes e Internet",
+      "desc": "Entender como a comunicação entre sistemas funciona.",
+      "items": [
+        { "label": "HTTP/HTTPS", "repo": "algawoks-especialista-spring-rest" },
+        { "label": "TCP/IP, UDP, IP" },
+        { "label": "DNS" },
+        { "label": "REST APIs", "repo": "algawoks-especialista-spring-rest" },
+        { "label": "Sockets e Conexões" }
+      ]
+    },
+    {
+      "n": 8,
+      "title": "Sistemas Operacionais",
+      "desc": "Saber o básico sobre o ambiente que executa as aplicações.",
+      "items": [
+        { "label": "Processos e Threads" },
+        { "label": "Memória" },
+        { "label": "Sistema de Arquivos" },
+        { "label": "Usuários" },
+        { "label": "Shell/Terminal" },
+        { "label": "Gerenciamento de Pacotes" }
+      ]
+    },
+    {
+      "n": 9,
+      "title": "Controle de Versão",
+      "desc": "Trabalhar em equipe e manter histórico de alterações.",
+      "items": [
+        { "label": "Git Básico" },
+        { "label": "Commits" },
+        { "label": "Branches" },
+        { "label": "Merge / Rebase" },
+        { "label": "Pull Request" },
+        { "label": "Resolução de Conflitos" }
+      ]
+    },
+    {
+      "n": 10,
+      "title": "Testes",
+      "desc": "Garantir que o código funciona e é confiável.",
+      "items": [
+        { "label": "Testes Unitários", "repo": "algaworks-testes-unitarios-junit" },
+        { "label": "Testes de Integração", "repo": "movieflix-backend-tests" },
+        { "label": "Testes de Aceitação" },
+        { "label": "TDD / BDD", "repo": "java-spring-architecture-tdd" },
+        { "label": "Mocks e Stubs", "repo": "algaworks-testes-unitarios-junit" }
+      ]
+    },
+    {
+      "n": 11,
+      "title": "Segurança",
+      "desc": "Proteger sistemas e dados de ataques e falhas.",
+      "items": [
+        { "label": "Autenticação e Autorização", "repo": "zup-cadastro-usuario" },
+        { "label": "Hashing e Senhas", "repo": "zup-cadastro-usuario" },
+        { "label": "Tokens e JWT" },
+        { "label": "XSS e CSRF" },
+        { "label": "Boas práticas de segurança" }
+      ]
+    },
+    {
+      "n": 12,
+      "title": "Boas Práticas",
+      "desc": "Escrever código que outras pessoas (e você) entendem.",
+      "items": [
+        { "label": "Código Limpo", "repo": "java-with-examples-and-design-patterns" },
+        { "label": "Padrões de Projeto", "href": "../patterns/" },
+        { "label": "KISS (Keep It Simple, Stupid)" },
+        { "label": "Comentários Úteis" }
+      ]
+    },
+    {
+      "n": 13,
+      "title": "Mentalidade de Desenvolvedor",
+      "desc": "",
+      "items": [
+        { "label": "Pensar de forma lógica e crítica" },
+        { "label": "Ser curioso e questionar" },
+        { "label": "Aprender sempre" },
+        { "label": "Persistir e não desistir fácil" },
+        { "label": "Comunicar ideias", "href": "../blog/" },
+        { "label": "Trabalhar em equipe" }
+      ]
+    }
+  ]
+}
