@@ -1,0 +1,20 @@
+.site-header {background:#101010;color:white}
+.bar-inner,.game-footer {max-width:1280px;margin:auto;padding:16px 4%;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand,.bar-inner nav,.game-footer nav {display:flex;align-items:center;gap:16px}
+.brand {gap:9px;font-size:1.25rem;font-weight:650;letter-spacing:-.04em}
+.site-header a,.game-footer a {color:inherit;text-decoration:none}
+.site-header a:hover,.game-footer a:hover {text-decoration:underline}
+.game-footer {border-top:1px solid #ddd;font-size:.95rem}
+body {height:auto;overflow:visible}
+.game-header {position:static;height:auto;padding:14px 4%;border-bottom:1px solid #ddd;background:#fafafa}
+.game-layout {max-width:1280px;margin:0 auto;height:auto;min-height:68vh}
+.game-main {min-width:0}
+.mode-item.active {color:white;background:#171717}
+@media(max-width:760px){
+  .game-layout {display:block}
+  .game-sidebar {width:auto;border-right:0}
+  .mode-list {display:flex;overflow-x:auto}
+  .mode-item {flex:none}
+  .game-main {padding:18px}
+  .panel-grid,.two-col {grid-template-columns:1fr}
+}
