@@ -32,7 +32,7 @@ async function readTopicFile(id) {
 
 async function init() {
     try {
-        topics = await readTopicFile('topics');
+        topics = (await readTopicFile('topics')).filter(topic => topic.completed);
         renderSidebar();
         handleInitialNavigation();
     } catch (error) {
@@ -162,7 +162,7 @@ function renderContent(content) {
             <div class="code-container">
                 <div class="code-header">
                     <span>${content.codeFile || 'Exemplo de Código'}</span>
-                    <a href="${content.githubUrl}" target="_blank" class="github-link">Ver no GitHub</a>
+                    ${content.githubUrl ? `<a href="${content.githubUrl}" target="_blank" class="github-link">Ver no GitHub</a>` : ''}
                 </div>
                 <pre><code id="code-block">${escapeHTML(content.code)}</code></pre>
             </div>
