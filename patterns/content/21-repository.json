@@ -4,6 +4,5 @@
     "cure": "O padrão Repository abstrai o acesso aos dados, tratando-os como uma coleção de objetos em memória, isolando a lógica de negócio dos detalhes de armazenamento.",
     "explanation": "A interface 'VendaRepositorio' define os métodos de manipulação. A implementação 'MemoriaVendaRepositorio' usa uma lista em memória. Para mudar para um banco real, basta criar uma nova implementação da interface.",
     "codeFile": "VendaRepositorio.java / MemoriaVendaRepositorio.java",
-    "githubUrl": "https://github.com/moises-paschoalick/java-with-examples-and-design-patterns/tree/main/repository/",
     "code": "// Interface\npublic interface VendaRepositorio {\n    Venda adicionar(Venda venda);\n    List<Venda> consultar();\n}\n\n// Implementação em Memória\npublic class MemoriaVendaRepositorio implements VendaRepositorio {\n    private static final List<Venda> vendas = new ArrayList<>();\n\n    @Override\n    public Venda adicionar(Venda venda) {\n        vendas.add(venda);\n        return venda;\n    }\n\n    @Override\n    public List<Venda> consultar() {\n        return Collections.unmodifiableList(vendas);\n    }\n}"
 }
