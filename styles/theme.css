@@ -1,0 +1,20 @@
+[data-theme-toggle] {background:transparent;color:inherit;border:1px solid currentColor;border-radius:7px;padding:7px 12px;font:inherit;font-size:14px;cursor:pointer}
+[data-theme-toggle]::before {content:'☾';margin-right:.4em}
+[data-theme-toggle][aria-pressed=true]::before {content:'☀'}
+:root[data-theme=dark] {
+  color-scheme:dark;
+  --bg:#141517; --surface:#202124; --surface2:#303236;
+  --text:#f1f1f1; --text-muted:#bdc1c6; --accent:#b4dbfc; --accent2:#beb1eb;
+  --green:#81cb9c; --red:#ff9692; --yellow:#ecd380;
+  --bg-color:var(--bg); --sidebar-bg:var(--surface); --card-bg:var(--surface);
+  --text-color:var(--text); --text-dim:var(--text-muted); --accent-color:var(--accent);
+  --hover-bg:#32363c; --border-color:#53565c; --pain-color:var(--red); --cure-color:var(--green);
+}
+[data-theme=dark] body {background-color:var(--bg);color:var(--text)}
+[data-theme=dark] :is(.mono,.row p,article>p,#curriculo p,footer p,.post-title,.post-date,.post-list a,.post-list small) {color:var(--text)}
+[data-theme=dark] :is(.project-grid .row,.post-list li a,.filters button,.game-header) {background:var(--surface);color:var(--text);border-color:var(--border-color)}
+[data-theme=dark] :is(.row:hover,.post-list li a:hover) {background:var(--hover-bg)}
+[data-theme=dark] :is(.filters button[aria-pressed=true],.languages a[aria-current],.btn-primary,.button,summary) {background:#e7e8ea;color:#161719}
+[data-theme=dark] .btn-success {color:#121513}
+[data-theme=dark] :is(header,footer,#curriculo) {border-color:var(--border-color)}
+[data-theme=dark] .feature {border:1px solid var(--border-color)}
