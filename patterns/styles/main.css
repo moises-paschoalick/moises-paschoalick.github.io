@@ -49,7 +49,7 @@ body {
 .app-container {
     display: grid;
     grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
-    height: calc(100vh - 66px);
+    height: calc(100vh - 64px);
 }
 
 /* Sidebar */
@@ -215,7 +215,7 @@ body {
 
 .game-cta-btn:hover {
     background-color: var(--accent-color);
-    color: #ffffff;
+    color: var(--bg-color);
 }
 
 .card p {
@@ -508,14 +508,6 @@ pre {
     }
 }
 
-.site-header {background:#101010;color:#fff}
-.bar-inner,.site-footer {max-width:1280px;margin:auto;padding:16px 4%;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.brand,.bar-inner nav,.site-footer nav {display:flex;align-items:center;gap:16px}
-.brand {gap:9px;font-size:1.25rem;font-weight:650;letter-spacing:-.04em}
-.site-header a,.site-footer a {color:inherit;text-decoration:none}
-.site-header a:hover,.site-footer a:hover {text-decoration:underline}
-.site-footer {border-top:1px solid var(--border-color);padding-block:26px;font-size:.95rem}
-.app-container {max-width:1280px;margin:auto}
 .code-container {color:#eee;--text-dim:#bbb;--accent-color:#ccc}
 .content-area {min-width:0}
 @media(max-width:768px){

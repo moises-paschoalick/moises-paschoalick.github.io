@@ -43,8 +43,8 @@ p { color: var(--muted); max-width: 65ch; }
 .header-inner nav { display: flex; align-items: center; gap: 2px; font-size: 14px; }
 .header-inner nav a, .header-inner button { border-radius: 7px; padding: 0 10px; }
 .header-inner nav a:hover, .header-inner button:hover { background: var(--hover-home); }
-.header-inner nav a[aria-current] { background: var(--ink); color: var(--page); }
-.header-inner nav a[aria-current]:focus-visible { outline-color: var(--ink); }
+.header-inner nav a[aria-current] { text-decoration: underline; text-underline-offset: 5px; }
+.header-inner .languages { border-left: 1px solid var(--line); padding-left: 8px; }
 .header-inner button { background: var(--page); color: var(--ink); border: 1px solid var(--control-line); font: inherit; cursor: pointer; justify-content: center; min-width: 44px; }
 .header-inner [data-home-theme] { font-size: 20px; }
 .menu-toggle { display: none !important; }
@@ -76,11 +76,15 @@ h2 { font-size: clamp(25px, 3.2vw, 32px); line-height: 1.2; letter-spacing: -.04
 #curriculo h3 { font-size: 1.25rem; margin: 26px 0 8px; }
 #curriculo ul { padding-left: 1.25em; }
 #curriculo li { margin-bottom: .4em; }
+#faq { border-top: 1px solid var(--line); padding-top: 28px; }
+#faq h3 { font-size: 1.15rem; margin: 22px 0 6px; }
+#faq p { max-width: 72ch; }
 .cv-role > strong { display: block; }
 .cv-period { color: var(--muted); font-size: .9em; }
 summary { width: fit-content; cursor: pointer; margin-block: 18px; font-weight: 650; }
-footer { border-top: 1px solid var(--line); padding-block: 28px; display: flex; flex-wrap: wrap; gap: 20px 36px; }
-footer .group { display: grid; align-content: start; font-size: 14px; }
+footer { border-top: 1px solid var(--line); padding-block: 28px; display: grid; justify-items: center; gap: 14px; }
+footer nav { display: flex; flex-wrap: wrap; justify-content: center; column-gap: clamp(10px, 2vw, 24px); color: var(--muted); font-size: 14px; }
+footer .brand { width: 44px; justify-content: center; }
 
 @media (min-width: 640px) {
   .project-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -100,5 +104,5 @@ footer .group { display: grid; align-content: start; font-size: 14px; }
   .home-header[data-ready] .primary-nav[hidden] { display: none; }
 }
 @media (max-width: 390px) {
-  .header-inner .languages { order: 1; width: 100%; }
+  .header-inner .languages { order: 1; width: 100%; border-left: 0; padding-left: 0; }
 }
