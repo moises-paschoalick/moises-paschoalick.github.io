@@ -16,8 +16,7 @@
   function applyTheme(value) {
     const dark = value === 'dark' || (value !== 'light' && system.matches);
     root.dataset.theme = dark ? 'dark' : 'light';
-    theme.textContent = dark ? '☀' : '☾';
-    theme.setAttribute('aria-pressed', String(dark));
+    theme.setAttribute('aria-checked', String(dark));
   }
 
   function storedTheme() {
@@ -51,6 +50,9 @@
       target?.setAttribute('tabindex', '-1');
       target?.focus({ preventScroll: true });
     }
+  });
+  document.addEventListener('click', event => {
+    if (mobile.matches && !header.contains(event.target)) setMenu(false);
   });
   document.addEventListener('keydown', event => {
     if (event.key !== 'Escape' || menu.getAttribute('aria-expanded') !== 'true') return;

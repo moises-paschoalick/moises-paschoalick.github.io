@@ -1,19 +1,19 @@
 Game.register('diagram', (container) => {
   // Coordenadas % da imagem para as 5 áreas
   const areas = [
-    { id: 1, label: '① Context',            top: '5%',  left: '2%',  w: '38%', h: '30%',
+    { id: 1, label: '① Context',            top: '4%',  left: '12%', w: '38%', h: '34%',
       title: 'Context — TaxCalculator',
       text: 'Armazena a strategy no campo <code>taxType</code> e delega via <code>calculate()</code>. Não conhece ISS, ICMS ou IPI diretamente. Método de injeção: <code>setTaxType()</code>.' },
-    { id: 2, label: '② Strategy',           top: '5%',  left: '55%', w: '42%', h: '22%',
+    { id: 2, label: '② Strategy',           top: '5%',  left: '58%', w: '30%', h: '28%',
       title: 'Strategy Interface — TaxTypeStrategy',
       text: 'Define o contrato: <code>BigDecimal calculate(BigDecimal amount)</code>. É a abstração que o Context conhece. Implementada por ISS, ICMS e IPI.' },
-    { id: 3, label: '③ ConcreteStrategies', top: '38%', left: '55%', w: '42%', h: '25%',
+    { id: 3, label: '③ ConcreteStrategies', top: '40%', left: '53%', w: '35%', h: '30%',
       title: 'Concrete Strategies — ISS, ICMS, IPI',
       text: 'Cada um implementa <code>TaxTypeStrategy</code> com sua regra de cálculo. Adicionar COFINS = criar nova classe, zero modificações no código existente.' },
-    { id: 4, label: '④ Client',             top: '68%', left: '20%', w: '25%', h: '15%',
+    { id: 4, label: '④ Client',             top: '44%', left: '22%', w: '30%', h: '17%',
       title: 'Client — TaxController',
       text: 'Faz o switch para escolher a strategy concreta e a injeta no Context via <code>setTaxType()</code>. Depois chama <code>serviceTaxCalculator.calculate(amount)</code>.' },
-    { id: 5, label: '⑤ Código de uso',      top: '83%', left: '2%',  w: '52%', h: '15%',
+    { id: 5, label: '⑤ Código de uso',      top: '63%', left: '7%',  w: '43%', h: '34%',
       title: 'Fluxo correto do Client',
       text: '<code>str = new ISS()</code><br><code>context.setTaxType(str)</code><br><code>context.calculate(amount)</code> ← use o Context, não taxStrategy diretamente.' },
   ];
@@ -32,13 +32,14 @@ Game.register('diagram', (container) => {
 
   container.innerHTML = `
     <h1>🗺️ Diagrama Interativo</h1>
-    <h2>Clique nos elementos numerados para ver o mapeamento com o código real</h2>
+    <h2>Toque nos elementos numerados para ver o mapeamento com o código real</h2>
     <div class="card">
-      <div class="diagram-wrapper">
+      <p class="text-muted diagram-hint">Arraste o diagrama para o lado para ver tudo.</p>
+      <div class="diagram-scroll"><div class="diagram-wrapper">
         <img src="assets/strategy-diagram.webp" alt="Strategy UML Diagram">
         ${areasHtml}
         ${popupsHtml}
-      </div>
+      </div></div>
     </div>
     <div class="card mt-2">
       <h3>Mapeamento completo</h3>

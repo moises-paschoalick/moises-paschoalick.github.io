@@ -32,7 +32,7 @@ Game.register('error-hunt', (container) => {
 
   const linesHtml = CODE.commit3Linhas.map((l, i) => {
     const cls = l.highlight === 'red' ? 'highlight-red' : l.highlight === 'green' ? 'highlight-green' : '';
-    const label = l.label ? ` <span style="color:var(--text-muted);font-size:11px">← ${l.label}</span>` : '';
+    const label = l.label ? ` <span style="color:#bbb;font-size:13px">← ${l.label}</span>` : '';
     return `<span class="${cls}" data-line="${i}">${escapeHtml(l.code)}${label}</span>`;
   }).join('\n');
 
@@ -50,7 +50,7 @@ Game.register('error-hunt', (container) => {
 
     <div class="card">
       <h3>TaxController — commit 3 (ab83249)</h3>
-      <pre style="background:#0d0d1a;padding:1rem;border-radius:8px;overflow-x:auto;font-family:var(--font-mono);font-size:13px;line-height:1.8"><code>${linesHtml}</code></pre>
+      <pre style="background:#0d0d1a;color:#eee;padding:1rem;border-radius:0;overflow-x:auto;font-family:var(--font-mono);font-size:13px;line-height:1.8"><code>${linesHtml}</code></pre>
     </div>
 
     <div class="card">

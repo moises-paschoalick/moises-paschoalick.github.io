@@ -1,3 +1,4 @@
+/* Mobile first: a base é o celular; telas maiores entram nos @media (min-width) do fim. */
 :root {
     --bg-color: #ffffff;
     --sidebar-bg: #fafafa;
@@ -32,7 +33,7 @@
 
 *::-webkit-scrollbar-thumb {
     background: var(--border-color);
-    border-radius: 4px;
+    border-radius: 0;
 }
 
 *::-webkit-scrollbar-thumb:hover {
@@ -46,23 +47,38 @@ body {
     line-height: 1.6;
 }
 
-.app-container {
-    display: grid;
-    grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
-    height: calc(100vh - 64px);
-}
-
 /* Sidebar */
 .sidebar {
     background-color: var(--sidebar-bg);
-    border-right: 1px solid var(--border-color);
     display: flex;
     flex-direction: column;
     overflow-y: auto;
+    overscroll-behavior: contain;
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 100;
+    width: min(320px, 88vw);
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition: transform 0.25s ease, visibility 0.25s;
+}
+
+.sidebar-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--border-color);
+    border-radius: 9px;
+    background: var(--card-bg);
+    color: var(--text-color);
+    font-size: 1rem;
+    cursor: pointer;
 }
 
 .sidebar-header {
-    padding: 24px;
+    padding: 16px 20px;
     border-bottom: 1px solid var(--border-color);
 }
 
@@ -72,7 +88,7 @@ body {
 }
 
 .sidebar-header p {
-    font-size: 0.8rem;
+    font-size: 0.85rem;
     color: var(--text-dim);
 }
 
@@ -85,14 +101,19 @@ body {
 }
 
 .topic-item {
-    padding: 12px 24px;
-    cursor: pointer;
-    font-size: 0.9rem;
-    border-bottom: 1px solid rgba(48, 54, 61, 0.5);
+    border-bottom: 1px solid var(--border-color);
     transition: background 0.2s;
+}
+
+.topic-item a {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    min-height: 48px;
+    padding: 12px 20px;
+    color: inherit;
+    font-size: 1rem;
+    text-decoration: none;
 }
 
 .topic-item:hover {
@@ -105,7 +126,7 @@ body {
     color: white;
 }
 
-.topic-item.completed::after {
+.topic-item.completed a::after {
     content: "✓";
     font-size: 0.8rem;
     margin-left: 10px;
@@ -116,8 +137,8 @@ body {
 .content-area {
     display: flex;
     flex-direction: column;
-    overflow-y: auto;
-    padding: 40px;
+    min-width: 0;
+    padding: 24px clamp(16px, 4.5vw, 56px);
     max-width: 1000px;
     margin: 0 auto;
     width: 100%;
@@ -125,17 +146,18 @@ body {
 
 .welcome-screen {
     text-align: center;
-    margin-top: 100px;
 }
 
 .welcome-screen h2 {
-    font-size: 2rem;
-    margin-bottom: 20px;
+    font-size: 1.6rem;
+    line-height: 1.25;
+    margin-bottom: 12px;
 }
 
 .content h1 {
-    font-size: 2.5rem;
-    margin-bottom: 30px;
+    font-size: 1.75rem;
+    line-height: 1.25;
+    margin-bottom: 20px;
     border-bottom: 2px solid var(--border-color);
     padding-bottom: 10px;
 }
@@ -143,7 +165,6 @@ body {
 /* Context Cards */
 .context-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
     gap: 16px;
     margin-bottom: 24px;
 }
@@ -151,15 +172,10 @@ body {
 .card {
     background-color: var(--card-bg);
     padding: 16px 20px;
-    border-radius: 8px;
+    border-radius: 0;
     border: 1px solid var(--border-color);
-    border-radius: 14px;
+    border-radius: 0;
     transition: transform 0.2s, border-color 0.2s;
-}
-
-.card:hover {
-    transform: translateY(-4px);
-    border-color: var(--text-dim);
 }
 
 .card h3 {
@@ -180,8 +196,8 @@ body {
 
 .game-cta {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
+    flex-direction: column;
+    align-items: flex-start;
     gap: 16px;
 }
 
@@ -202,9 +218,12 @@ body {
 }
 
 .game-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     white-space: nowrap;
     padding: 8px 18px;
-    border-radius: 6px;
+    border-radius: 0;
     border: 1px solid var(--accent-color);
     color: var(--accent-color);
     text-decoration: none;
@@ -220,16 +239,15 @@ body {
 
 .card p {
     color: var(--text-color);
-    font-size: 0.95rem;
+    font-size: 1rem;
     line-height: 1.5;
 }
 
 /* Explanation */
 .explanation {
     margin-bottom: 40px;
-    font-size: 1.1rem;
+    font-size: 1.05rem;
     color: var(--text-color);
-    padding: 0 10px;
 }
 
 .explanation h2 {
@@ -271,14 +289,16 @@ body {
 }
 
 .explanation a {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     color: var(--accent-color);
     border: 1px solid var(--accent-color);
-    padding: 2px 10px;
-    border-radius: 4px;
-    font-size: 0.85rem;
+    padding: 2px 12px;
+    border-radius: 0;
+    font-size: 0.9rem;
     text-decoration: none;
-    margin-left: 0.4rem;
+    margin: 4px 0 4px 0.4rem;
     vertical-align: middle;
     transition: background-color 0.2s, color 0.2s;
 }
@@ -300,8 +320,8 @@ body {
 /* Code Blocks */
 .code-container {
     background-color: var(--code-bg);
-    padding: 20px;
-    border-radius: 8px;
+    padding: 12px 16px;
+    border-radius: 0;
     border: 1px solid var(--border-color);
     position: relative;
     margin-bottom: 40px;
@@ -311,8 +331,9 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 15px;
-    font-size: 0.8rem;
+    gap: 12px;
+    margin-bottom: 12px;
+    font-size: 0.85rem;
     color: var(--text-dim);
 }
 
@@ -320,14 +341,19 @@ pre {
     font-family: "JetBrains Mono", "Fira Code", monospace;
     font-size: 0.9rem;
     overflow-x: auto;
+    overscroll-behavior-x: contain;
 }
 
 .github-link {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    min-height: 44px;
     color: var(--accent-color);
     text-decoration: none;
     border: 1px solid var(--accent-color);
     padding: 4px 12px;
-    border-radius: 4px;
+    border-radius: 0;
     transition: all 0.2s;
 }
 
@@ -339,9 +365,10 @@ pre {
 /* Footer Navigation */
 .content-footer {
     margin-top: auto;
-    padding-top: 40px;
+    padding-top: 24px;
     display: flex;
     justify-content: space-between;
+    gap: 12px;
     border-top: 1px solid var(--border-color);
 }
 
@@ -349,8 +376,10 @@ pre {
     background-color: var(--card-bg);
     color: var(--text-color);
     border: 1px solid var(--border-color);
+    min-height: 48px;
     padding: 10px 20px;
-    border-radius: 6px;
+    font-size: 1rem;
+    border-radius: 0;
     cursor: pointer;
     transition: all 0.2s;
 }
@@ -368,22 +397,21 @@ pre {
 /* Zoomable Image Viewer */
 .image-viewer-container {
     margin-bottom: 0;
-    position: relative;
-    overflow: hidden;
-    background-color: #000;
-    border-radius: 12px 12px 0 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    background-color: var(--sidebar-bg);
+    border-radius: 0;
     border: 1px solid var(--border-color);
     border-bottom: none;
-    touch-action: none;
 }
-
-
 
 .zoomable-image {
     width: 100%;
     height: auto;
+    aspect-ratio: auto 2 / 3;
     display: block;
-    transition: transform 0.1s ease-out;
+    max-width: none;
+    cursor: zoom-in;
 }
 
 .zoom-controls {
@@ -393,14 +421,14 @@ pre {
     padding: 10px 14px;
     background-color: var(--card-bg);
     border: 1px solid var(--border-color);
-    border-radius: 0 0 12px 12px;
+    border-radius: 0;
     margin-bottom: 8px;
 }
 
 .zoom-btn {
-    width: 36px;
-    height: 36px;
-    border-radius: 6px;
+    width: 44px;
+    height: 44px;
+    border-radius: 0;
     background: var(--bg-color);
     border: 1px solid var(--border-color);
     color: var(--text-color);
@@ -412,7 +440,7 @@ pre {
     transition: all 0.2s;
 }
 
-.zoom-btn:hover {
+.zoom-btn:active {
     background: var(--accent-color);
     border-color: var(--accent-color);
     color: var(--bg-color);
@@ -431,88 +459,114 @@ pre {
     margin-top: 8px;
 }
 
-/* Sidebar toggle button — hidden on desktop */
-.sidebar-toggle {
-    display: none;
+/* Lista de tópicos da tela inicial: só no celular, onde o menu lateral fica fechado */
+.welcome-topics {
+    list-style: none;
+    display: grid;
+    gap: 10px;
+    margin-top: 24px;
+    text-align: left;
 }
 
-/* Sidebar backdrop — hidden by default */
+.welcome-topics a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 52px;
+    padding: 12px 16px;
+    border: 1px solid var(--border-color);
+    background: var(--sidebar-bg);
+    color: var(--text-color);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.welcome-topics a::after { content: "→"; }
+
+/* Barra fixa de tópicos */
+.topic-bar {
+    position: sticky;
+    top: 0;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 6px clamp(16px, 4.5vw, 56px);
+    background: var(--bg-color);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.sidebar-toggle {
+    flex: none;
+    min-height: 44px;
+    padding: 0 14px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    font: 600 15px/1 Arial, sans-serif;
+    cursor: pointer;
+}
+
+.topic-position {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--text-dim);
+    font-size: 14px;
+}
+
 .sidebar-backdrop {
-    display: none;
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.5);
     z-index: 99;
+    background: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
 }
 
-/* Mobile layout */
-@media (max-width: 768px) {
-    .app-container {
-        grid-template-columns: 1fr;
-    }
-
-    .sidebar {
-        position: fixed;
-        top: 0;
-        left: 0;
-        height: 100vh;
-        width: 300px;
-        transform: translateX(-300px);
-        transition: transform 0.3s ease;
-        z-index: 100;
-    }
-
-    .content-area {
-        width: 100%;
-        padding: 56px 20px 20px;
-    }
-
-    .sidebar-toggle {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        position: fixed;
-        top: 12px;
-        left: 12px;
-        z-index: 98;
-        width: 40px;
-        height: 40px;
-        background: var(--card-bg);
-        border: 1px solid var(--border-color);
-        border-radius: 8px;
-        color: var(--text-color);
-        font-size: 1.2rem;
-        cursor: pointer;
-        transition: background 0.2s;
-    }
-
-    .sidebar-toggle:hover {
-        background: var(--hover-bg);
-    }
-
-    .sidebar-backdrop {
-        display: block;
-        opacity: 0;
-        pointer-events: none;
-        transition: opacity 0.3s ease;
-    }
-
-    /* State: sidebar open */
-    body.sidebar-open .sidebar {
-        transform: translateX(0);
-    }
-
-    body.sidebar-open .sidebar-backdrop {
-        opacity: 1;
-        pointer-events: auto;
-    }
-}
+body.sidebar-open { overflow: hidden; }
+body.sidebar-open .sidebar { transform: none; visibility: visible; }
+body.sidebar-open .sidebar-backdrop { opacity: 1; pointer-events: auto; }
 
 .code-container {color:#eee;--text-dim:#bbb;--accent-color:#ccc}
-.content-area {min-width:0}
-@media(max-width:768px){
-    .app-container {display:flex;flex-direction:column;height:auto;min-height:75vh}
-    .sidebar-toggle {position:static;align-self:flex-start;width:auto;padding:0 14px;margin:16px 20px 0;font-size:.95rem}
-    .content-area {padding-top:20px}
-    .sidebar {width:min(300px,85vw)}
+
+@media (hover: hover) {
+    .card:hover { transform: translateY(-4px); border-color: var(--text-dim); }
 }
+
+@media (prefers-reduced-motion: reduce) {
+    .sidebar, .sidebar-backdrop, .card { transition: none; }
+}
+
+/* No celular a barra de tópicos fica fixa no lugar do cabeçalho */
+@media (max-width: 768px) {
+    body .site-header { position: relative; }
+}
+
+@media (min-width: 560px) {
+    .context-grid { grid-template-columns: 1fr 1fr; }
+    .game-cta { flex-direction: row; align-items: center; justify-content: space-between; }
+}
+
+@media (min-width: 769px) {
+    .app-container {
+        display: grid;
+        grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
+        height: calc(100vh - 64px);
+    }
+    .topic-bar, .sidebar-backdrop, .sidebar-close, .welcome-topics { display: none; }
+    .sidebar { position: static; width: auto; height: auto; transform: none; visibility: visible; border-right: 1px solid var(--border-color); }
+    .sidebar-header { padding: 24px; }
+    .topic-item a { min-height: 0; padding: 12px 24px; font-size: 0.9rem; }
+    .content-area { overflow-y: auto; padding: 40px; }
+    .welcome-screen { margin-top: 100px; }
+    .welcome-screen h2 { font-size: 2rem; }
+    .content h1 { font-size: 2.5rem; margin-bottom: 30px; }
+    .explanation { padding: 0 10px; font-size: 1.1rem; }
+    .code-container { padding: 20px; }
+}
+
+.content-footer[hidden] { display: none; }

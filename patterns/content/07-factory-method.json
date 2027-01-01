@@ -7,7 +7,7 @@
     "githubUrl": "https://github.com/moises-paschoalick/java-with-examples-and-design-patterns/tree/main/JavaExamples/source/src/design/patterns/factoryMethod/",
     "code": "public interface Produto2 {\n}\n\npublic class Categoria2 {\n    // Factory Method\n    public Produto2 novoProduto() {\n        System.out.println(\"Criando Produto Fisico 2\");\n        return new ProdutoFisico2();\n    }\n}\n\nclass CategoriaDigital extends Categoria2 {\n    @Override\n    public Produto2 novoProduto() {\n        System.out.println(\"Criando Produto Digital 2\");\n        return new ProdutoDigital2();\n    }\n}",
     "images": [
-        "assets/images/factory_mehtod_01.png",
-        "assets/images/factory_method_02.png"
+        "assets/images/factory_mehtod_01.webp",
+        "assets/images/factory_method_02.webp"
     ]
 }

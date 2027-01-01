@@ -104,10 +104,12 @@ function buildIndex(posts, template) {
     `<li>
       <a href="./{{slug}}/index.html">
         <span class="post-title">{{title}}</span>
+        <span class="post-description">{{description}}</span>
         <span class="post-date">{{date}}</span>
+        <span class="card-action">Ler artigo →</span>
       </a>
     </li>`,
-    { slug: p.slug, title: p.title, date: formatDate(p.date) }
+    { slug: p.slug, title: p.title, description: p.description || '', date: formatDate(p.date) }
   )).join('\n');
 
   fs.writeFileSync(

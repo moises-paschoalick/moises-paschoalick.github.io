@@ -1,13 +1,98 @@
-body {height:auto;overflow:visible}
-.game-header {position:static;height:auto;padding:14px 4%;border-bottom:1px solid #ddd;background:#fafafa}
-.game-layout {margin-top:0;height:auto;min-height:68vh}
-.game-main {min-width:0}
+/* Mobile first: a base é o celular; o layout com menu lateral entra a partir de 769px.
+   Carregado depois do game.css de cada jogo. */
+body {height:auto;overflow:visible;font-size:16px}
+body .site-header {position:relative}
+.game-header {position:static;height:auto;padding:12px clamp(16px,4.5vw,56px);border-bottom:1px solid #ddd;background:#fafafa}
+.rule-of-gold {font-size:14px;line-height:1.5}
+.game-layout {display:block;margin-top:0;height:auto;min-height:60vh}
+.game-main {min-width:0;padding:20px clamp(16px,4.5vw,56px) 32px;overflow:visible}
+
+/* Modos: faixa fixa que rola para o lado */
+.game-sidebar {position:sticky;top:0;z-index:4;width:auto;border-right:0;border-bottom:1px solid var(--border-color,#ddd);overflow:visible}
+.sidebar-title {display:none}
+.mode-list {display:flex;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+.mode-list::-webkit-scrollbar {display:none}
+.mode-item {flex:none;display:flex;align-items:center;min-height:48px;padding:0 14px;border-left:0;font-size:15px}
 .mode-item.active {color:white;background:#171717}
-@media(max-width:760px){
-  .game-layout {display:block}
-  .game-sidebar {width:auto;border-right:0}
-  .mode-list {display:flex;overflow-x:auto}
-  .mode-item {flex:none}
-  .game-main {padding:18px}
-  .panel-grid,.two-col {grid-template-columns:1fr}
+
+h1 {font-size:1.5rem;line-height:1.25}
+h2 {font-size:1.1rem;line-height:1.4}
+.card,.panel,.home-card,.sprint-step,.interview-q,.reveal-box,.code-result {padding:16px}
+.text-muted,.home-card-desc,.diagram-panel-hint,.flashcard-hint,.review-item,.challenge-bar {font-size:14px}
+.home-card-title {font-size:16px}
+.panel-label,.drop-zone-label,.phase-counter,.state-display-label,.sprint-badge,.code-result-label,.diagram-panel-role {font-size:13px}
+.home-grid,.two-panels,.drop-zones,.drop-zones-3,.op-buttons {grid-template-columns:minmax(0,1fr)}
+.home-grid {gap:12px}
+pre {overflow-x:auto;overscroll-behavior-x:contain}
+
+/* Alvos de toque */
+.btn,.op-btn,.drag-block {min-height:44px;font-size:15px}
+.btn-close {min-width:44px;min-height:44px}
+.btn:disabled {opacity:.4}
+.btn-row {align-items:center}
+.mode-item.active::after {color:inherit}
+.answer-line {display:block;position:relative;padding-left:24px}
+.answer-line::before {position:absolute;left:0}
+.checklist li {padding:0}
+.checklist label {display:flex!important;align-items:flex-start;gap:12px;width:100%;min-height:44px;padding:10px 4px;cursor:pointer}
+.checklist li input[type=checkbox] {flex:none;width:22px;height:22px;margin:1px 0 0!important}
+.quiz-option {min-height:48px}
+.phase-nav {gap:8px}
+.state-display {flex-wrap:wrap;gap:4px 16px;padding:12px 16px}
+.diagram-panel-header {flex-wrap:wrap}
+
+/* Flashcards crescem com o conteúdo em vez de cortar */
+.flashcard-scene {height:auto}
+.flashcard {display:grid;height:auto;min-height:240px}
+.flashcard-face {position:relative;inset:auto;grid-area:1/1;min-width:0;padding:16px}
+.flashcard-face>div {min-width:0;max-width:100%}
+
+/* Tocar para escolher a classe e depois o papel */
+.drag-block {display:flex;align-items:center}
+.drag-block.selected {background:var(--accent);color:var(--bg);outline:2px solid var(--accent);outline-offset:2px}
+.drop-zone {min-height:88px!important}
+.picking .drop-zone {border-color:var(--accent);cursor:pointer}
+
+/* Diagramas em tamanho legível, com rolagem lateral */
+.diagram-svg-wrapper,.diagram-scroll {overflow-x:auto;overscroll-behavior-x:contain}
+.diagram-svg-wrapper svg {display:block;width:680px;max-width:none}
+.diagram-scroll .diagram-wrapper {display:block;width:520px;max-width:none}
+.diagram-scroll img {width:100%}
+.diagram-hint {margin-bottom:12px}
+
+@media(max-width:768px) {
+  .diagram-popup {position:fixed;inset:auto 0 0!important;z-index:20;width:auto;padding:16px max(16px,4.5vw) 24px;font-size:15px}
+  .diagram-popup p {font-size:15px!important}
+  .diagram-popup-title {font-size:14px}
+}
+@media(hover:none) {
+  .home-card:hover {transform:none;border-color:var(--border-color,#ddd)}
+}
+
+@media(min-width:560px) {
+  .op-buttons {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .home-grid {grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem}
+  .drop-zones {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:720px) {
+  .diagram-hint {display:none}
+}
+@media(min-width:769px) {
+  body {font-size:15px}
+  body .site-header {position:sticky}
+  .game-header {padding:14px 4%}
+  .game-layout {display:flex;min-height:68vh}
+  .game-sidebar {position:static;width:var(--sidebar-w);border-right:1px solid var(--border-color,#ddd);border-bottom:0;overflow-y:auto}
+  .sidebar-title {display:block}
+  .mode-list {display:block}
+  .mode-item {display:block;min-height:0;padding:.75rem 1rem;border-left:3px solid transparent;font-size:13px}
+  .game-main {padding:2rem}
+  h1 {font-size:1.6rem}
+  h2 {font-size:1.2rem}
+  .card,.flashcard-face {padding:1.5rem}
+  .two-panels {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .drop-zones {grid-template-columns:repeat(4,minmax(0,1fr))}
+  .drop-zones-3 {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .diagram-svg-wrapper svg {width:100%}
+  .diagram-scroll .diagram-wrapper {display:inline-block;width:auto;max-width:100%}
 }

@@ -1,103 +1,83 @@
+// O zoom muda a largura da imagem dentro de um quadro com rolagem nativa.
+// Assim, no celular, o toque na imagem continua rolando a página.
 class ImageZoomController {
-    constructor() {
+    constructor(container, img) {
+        this.container = container;
+        this.img = img;
         this.scale = 1;
-        this.isDragging = false;
-        this.startX = 0;
-        this.startY = 0;
-        this.translateX = 0;
-        this.translateY = 0;
-    }
-
-    init(containerId, imgId) {
-        this.container = document.getElementById(containerId);
-        this.img = document.getElementById(imgId);
-
-        if (!this.container || !this.img) return;
-
+        this.drag = null;
+        this.moved = false;
         this.setupEvents();
     }
 
     setupEvents() {
-        this.img.addEventListener('dragstart', (e) => e.preventDefault());
+        this.img.addEventListener('dragstart', event => event.preventDefault());
 
-        // Mouse drag
-        this.img.addEventListener('mousedown', (e) => {
-            if (this.scale <= 1) return;
-            e.preventDefault();
-            this.isDragging = true;
-            this.startX = e.clientX - this.translateX;
-            this.startY = e.clientY - this.translateY;
-            this.img.style.cursor = 'grabbing';
+        // Toque ou clique: amplia no ponto escolhido; de novo, volta ao tamanho original
+        this.img.addEventListener('click', event => {
+            if (this.moved) return;
+            this.setScale(this.scale > 1 ? 1 : 2.5, event.clientX, event.clientY);
         });
 
-        document.addEventListener('mousemove', (e) => {
-            if (!this.isDragging) return;
-            this.translateX = e.clientX - this.startX;
-            this.translateY = e.clientY - this.startY;
-            this.applyTransform();
+        // Arrastar com o mouse; no toque, a rolagem é a do próprio navegador
+        this.img.addEventListener('pointerdown', event => {
+            this.moved = false;
+            if (event.pointerType !== 'mouse' || event.button !== 0 || this.scale === 1) return;
+            this.drag = { x: event.clientX, y: event.clientY };
+            this.img.setPointerCapture(event.pointerId);
         });
-
-        document.addEventListener('mouseup', () => {
-            if (!this.isDragging) return;
-            this.isDragging = false;
-            this.img.style.cursor = this.scale > 1 ? 'grab' : 'default';
+        this.img.addEventListener('pointermove', event => {
+            if (!this.drag) return;
+            const dx = event.clientX - this.drag.x;
+            const dy = event.clientY - this.drag.y;
+            if (!this.moved && Math.hypot(dx, dy) < 5) return;
+            this.moved = true;
+            this.drag = { x: event.clientX, y: event.clientY };
+            this.container.scrollLeft -= dx;
+            this.scrollVertically(-dy);
         });
-
-        // Touch drag
-        this.img.addEventListener('touchstart', (e) => {
-            if (this.scale <= 1) return;
-            e.preventDefault();
-            this.isDragging = true;
-            const t = e.touches[0];
-            this.startX = t.clientX - this.translateX;
-            this.startY = t.clientY - this.translateY;
-        }, { passive: false });
-
-        document.addEventListener('touchmove', (e) => {
-            if (!this.isDragging) return;
-            e.preventDefault();
-            const t = e.touches[0];
-            this.translateX = t.clientX - this.startX;
-            this.translateY = t.clientY - this.startY;
-            this.applyTransform();
-        }, { passive: false });
-
-        document.addEventListener('touchend', () => {
-            this.isDragging = false;
-        });
+        const stop = () => { this.drag = null; };
+        this.img.addEventListener('pointerup', stop);
+        this.img.addEventListener('pointercancel', stop);
     }
 
-    clampTranslate() {
-        const maxX = (this.container.offsetWidth  * (this.scale - 1)) / 2;
-        const maxY = (this.container.offsetHeight * (this.scale - 1)) / 2;
-        this.translateX = Math.min(maxX, Math.max(-maxX, this.translateX));
-        this.translateY = Math.min(maxY, Math.max(-maxY, this.translateY));
+    scrollVertically(amount) {
+        const area = this.container.closest('.content-area');
+        if (area && area.scrollHeight > area.clientHeight && getComputedStyle(area).overflowY === 'auto') {
+            area.scrollTop += amount;
+        } else {
+            window.scrollBy(0, amount);
+        }
     }
 
-    zoom(delta) {
-        this.scale *= delta;
-        this.scale = Math.min(Math.max(0.5, this.scale), 5);
-        this.clampTranslate();
-        this.img.style.cursor = this.scale > 1 ? 'grab' : 'default';
-        this.applyTransform();
+    setScale(scale, x, y) {
+        const next = Math.min(Math.max(1, scale), 5);
+        const frame = this.container.getBoundingClientRect();
+        const before = this.img.getBoundingClientRect();
+        x ??= frame.left + frame.width / 2;
+        y ??= Math.min(Math.max(window.innerHeight / 2, before.top), before.bottom);
+        const relativeX = (x - before.left) / before.width;
+        const relativeY = (y - before.top) / before.height;
+
+        this.scale = next < 1.01 ? 1 : next;
+        this.img.style.width = this.scale * 100 + '%';
+        this.img.style.cursor = this.scale > 1 ? 'grab' : '';
+
+        // Mantém o mesmo ponto da imagem sob o dedo
+        let after = this.img.getBoundingClientRect();
+        this.container.scrollLeft += after.left + relativeX * after.width - x;
+        after = this.img.getBoundingClientRect();
+        this.scrollVertically(after.top + relativeY * after.height - y);
+    }
+
+    zoom(factor) {
+        this.setScale(this.scale * factor);
     }
 
     reset() {
-        this.scale = 1;
-        this.translateX = 0;
-        this.translateY = 0;
-        this.img.style.cursor = 'default';
-        this.applyTransform();
-    }
-
-    applyTransform() {
-        this.clampTranslate();
-        this.img.style.transform = `translate(${this.translateX}px, ${this.translateY}px) scale(${this.scale})`;
+        this.setScale(1);
     }
 }
 
-window.initZoomController = (containerId, imgId) => {
-    const controller = new ImageZoomController();
-    controller.init(containerId, imgId);
-    return controller;
-};
+window.initZoomController = (containerId, imgId) =>
+    new ImageZoomController(document.getElementById(containerId), document.getElementById(imgId));

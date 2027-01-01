@@ -13,7 +13,7 @@
   --yellow: #926407;
   --header-h: 52px;
   --sidebar-w: 220px;
-  --radius: 8px;
+  --radius: 0;
   --font-mono: 'Fira Code', 'Courier New', monospace;
 }
 
@@ -112,7 +112,7 @@ body {
 /* ── Cards / Sections ── */
 .card {
   background: var(--surface);
-  border-radius: var(--radius);
+  border-radius: 0;
   padding: 1.5rem;
   margin-bottom: 1.5rem;
   border: 1px solid var(--border-color, #ddd);
@@ -126,7 +126,7 @@ p { margin-bottom: 0.75rem; }
 
 /* ── Code blocks ── */
 pre[class*="language-"] {
-  border-radius: var(--radius);
+  border-radius: 0;
   margin: 1rem 0;
   font-size: 13px;
   line-height: 1.5;
@@ -145,7 +145,7 @@ pre[class*="language-"] {
   gap: 0.4rem;
   padding: 0.5rem 1.2rem;
   border: none;
-  border-radius: var(--radius);
+  border-radius: 0;
   cursor: pointer;
   font-size: 13px;
   font-weight: 600;
@@ -174,7 +174,7 @@ pre[class*="language-"] {
   color: var(--text-muted);
   background: var(--surface2);
   padding: 0.3rem 0.8rem;
-  border-radius: 20px;
+  border-radius: 0;
 }
 
 /* ── Two-panel layout ── */
@@ -187,7 +187,7 @@ pre[class*="language-"] {
 
 .panel {
   background: var(--surface);
-  border-radius: var(--radius);
+  border-radius: 0;
   padding: 1.25rem;
   border: 1px solid var(--border-color, #ddd);
 }
@@ -210,7 +210,7 @@ pre[class*="language-"] {
   color: var(--text-muted);
   padding: 1rem;
   background: var(--surface2);
-  border-radius: var(--radius);
+  border-radius: 0;
   margin-top: 0.75rem;
   line-height: 2;
 }
@@ -223,7 +223,7 @@ pre[class*="language-"] {
 /* ── Answer reveal ── */
 .reveal-box {
   background: var(--surface2);
-  border-radius: var(--radius);
+  border-radius: 0;
   padding: 1.25rem;
   border-left: 4px solid var(--accent);
   margin-top: 1rem;
@@ -243,7 +243,7 @@ pre[class*="language-"] {
 
 .checklist li {
   padding: 0.6rem 0.5rem;
-  border-radius: 6px;
+  border-radius: 0;
   margin-bottom: 0.4rem;
   display: flex;
   align-items: center;
@@ -258,7 +258,7 @@ pre[class*="language-"] {
 .quiz-options { list-style: none; margin-top: 1rem; }
 .quiz-option {
   padding: 0.75rem 1rem;
-  border-radius: var(--radius);
+  border-radius: 0;
   border: 1px solid var(--border-color, #ddd);
   margin-bottom: 0.5rem;
   cursor: pointer;
@@ -271,7 +271,7 @@ pre[class*="language-"] {
 .quiz-feedback {
   margin-top: 1rem;
   padding: 0.75rem 1rem;
-  border-radius: var(--radius);
+  border-radius: 0;
   font-size: 14px;
   display: none;
 }
@@ -310,7 +310,7 @@ pre[class*="language-"] {
   align-items: center;
   justify-content: center;
   padding: 2rem;
-  border-radius: var(--radius);
+  border-radius: 0;
   font-size: 15px;
   text-align: center;
 }
@@ -329,7 +329,7 @@ pre[class*="language-"] {
   background: var(--surface2);
   border: 1px solid var(--accent2);
   padding: 0.5rem 1rem;
-  border-radius: var(--radius);
+  border-radius: 0;
   cursor: grab;
   font-family: var(--font-mono);
   font-size: 13px;
@@ -345,7 +345,7 @@ pre[class*="language-"] {
 }
 .drop-zone {
   border: 2px dashed var(--border-color, #ddd);
-  border-radius: var(--radius);
+  border-radius: 0;
   padding: 1rem;
   min-height: 100px;
   display: flex;
@@ -361,11 +361,11 @@ pre[class*="language-"] {
 
 /* ── Diagram overlay ── */
 .diagram-wrapper { position: relative; display: inline-block; max-width: 100%; }
-.diagram-wrapper img { max-width: 100%; border-radius: var(--radius); display: block; }
+.diagram-wrapper img { max-width: 100%; border-radius: 0; display: block; }
 .diagram-area {
   position: absolute;
   cursor: pointer;
-  border-radius: 6px;
+  border-radius: 0;
   transition: background 0.15s;
 }
 .diagram-area:hover { background: rgba(233,69,96,0.15); }
@@ -373,7 +373,7 @@ pre[class*="language-"] {
   position: absolute;
   background: var(--surface);
   border: 1px solid var(--accent);
-  border-radius: var(--radius);
+  border-radius: 0;
   padding: 1rem;
   width: 260px;
   z-index: 10;
@@ -387,7 +387,7 @@ pre[class*="language-"] {
 /* ── Sprint sim ── */
 .sprint-step {
   border: 1px solid var(--border-color, #ddd);
-  border-radius: var(--radius);
+  border-radius: 0;
   padding: 1.25rem;
   margin-bottom: 1rem;
   transition: border-color 0.2s;
@@ -400,14 +400,14 @@ pre[class*="language-"] {
   color: #fff;
   font-size: 11px;
   padding: 0.15rem 0.6rem;
-  border-radius: 20px;
+  border-radius: 0;
   margin-bottom: 0.5rem;
 }
 
 /* ── Interview ── */
 .interview-q {
   border: 1px solid var(--border-color, #ddd);
-  border-radius: var(--radius);
+  border-radius: 0;
   padding: 1.25rem;
   margin-bottom: 1rem;
 }
@@ -423,7 +423,7 @@ pre[class*="language-"] {
 .home-card {
   background: var(--surface);
   border: 1px solid var(--border-color, #ddd);
-  border-radius: var(--radius);
+  border-radius: 0;
   padding: 1.25rem;
   cursor: pointer;
   transition: border-color 0.15s, transform 0.1s;
@@ -436,7 +436,7 @@ pre[class*="language-"] {
 .review-panel {
   background: var(--surface);
   border: 1px solid var(--yellow);
-  border-radius: var(--radius);
+  border-radius: 0;
   padding: 1.25rem;
   margin-bottom: 1.5rem;
 }

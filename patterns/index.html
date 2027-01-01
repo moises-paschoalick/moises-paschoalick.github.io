@@ -6,9 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Estude padrões de projeto em Java com exemplos de código, diagramas e tópicos sobre acoplamento e SOLID.">
     <title>Design Patterns em Java | Moisés Paschoalick</title>
-    <link rel="stylesheet" href="styles/main.css">
-<link rel="stylesheet" href="../styles/theme.css">
-<script src="../styles/theme.js"></script>
+    <link rel="stylesheet" href="styles/main.css?v=20261231h">
+<link rel="stylesheet" href="../styles/theme.css?v=20261231h">
+<script src="../styles/theme.js?v=20261231h"></script>
 <link rel="canonical" href="https://moises-paschoalick.github.io/patterns/">
 <meta property="og:title" content="Design Patterns em Java | Moisés Paschoalick">
 <meta property="og:description" content="Estude padrões de projeto em Java com exemplos de código, diagramas e tópicos sobre acoplamento e SOLID.">
@@ -29,9 +29,13 @@
 </svg>
 <span>paschoalick</span></a><nav aria-label="Principal"><a href="../index.html#curriculo">Currículo</a><a href="../index.html#projetos">Projetos</a><a href="../blog/index.html">Blog</a><a href="../index.html#contato">Contato</a></nav></div></header>
     <div class="app-container">
-        <button class="sidebar-toggle" aria-label="Abrir menu">☰ Tópicos</button>
+        <div class="topic-bar">
+            <button class="sidebar-toggle" type="button" aria-expanded="false" aria-controls="sidebar">☰ Tópicos</button>
+            <span class="topic-position"></span>
+        </div>
         <div class="sidebar-backdrop"></div>
-        <aside class="sidebar">
+        <aside class="sidebar" id="sidebar">
+            <button class="sidebar-close" type="button" aria-label="Fechar tópicos">✕</button>
             <header class="sidebar-header">
                 <h1>Design Patterns</h1>
                 <p>Índice de tópicos</p>
@@ -48,11 +52,12 @@
                 <!-- Conteúdo dinâmico aqui -->
                 <div class="welcome-screen">
                     <h2>Bem-vindo ao Portal de Design Patterns</h2>
-                    <p>Selecione um tópico no menu lateral para começar sua jornada de aprendizado.</p>
+                    <p>Escolha um tópico para começar sua jornada de aprendizado.</p>
+                    <ul class="welcome-topics"></ul>
                 </div>
             </article>
 
-            <footer class="content-footer">
+            <footer class="content-footer" hidden>
                 <button id="prev-btn" class="nav-btn" disabled>← Anterior</button>
                 <button id="next-btn" class="nav-btn" disabled>Próximo →</button>
             </footer>
@@ -76,9 +81,9 @@
 </svg>
 </a></footer>
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-    <script src="js/zoom-controller.js"></script>
-    <script src="js/navigation.js"></script>
-    <script src="js/code-interact.js"></script>
+    <script src="js/zoom-controller.js?v=20261231h"></script>
+    <script src="js/navigation.js?v=20261231h"></script>
+    <script src="js/code-interact.js?v=20261231h"></script>
 </body>
 
 </html>
