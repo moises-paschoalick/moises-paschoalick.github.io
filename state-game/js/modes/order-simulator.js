@@ -40,12 +40,12 @@ Game.register('order-simulator', (container) => {
 
     const opButtons = operations.map(op => `
       <button class="op-btn" onclick="simOp('${op.key}')" id="btn-${op.key}">
-        <span style="color:#8892a4;font-size:11px">pedido.</span>${op.label}
+        <span style="color:#8892a4;font-size:inherit">pedido.</span>${op.label}
       </button>`).join('');
 
     container.innerHTML = `
       <h1>🎮 Simulador de Pedido</h1>
-      <h2>Clique em uma operação — veja o Java em execução</h2>
+      <h2>Toque em uma operação — veja o Java em execução</h2>
 
       ${challengeBar}
 
@@ -119,6 +119,7 @@ Game.register('order-simulator', (container) => {
 
     resultBox.classList.add('visible');
     Prism.highlightElement(codeEl);
+    if (window.innerWidth <= 768) resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   };
 
   window.simReset = () => {

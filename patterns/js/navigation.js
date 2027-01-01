@@ -9,15 +9,32 @@ const nextBtn = document.getElementById('next-btn');
 const sidebarToggle = document.querySelector('.sidebar-toggle');
 const sidebarBackdrop = document.querySelector('.sidebar-backdrop');
 
-sidebarToggle.addEventListener('click', () => document.body.classList.toggle('sidebar-open'));
-sidebarBackdrop.addEventListener('click', () => document.body.classList.remove('sidebar-open'));
+const sidebarClose = document.querySelector('.sidebar-close');
+const topicPosition = document.querySelector('.topic-position');
+const contentFooter = document.querySelector('.content-footer');
+const mobile = window.matchMedia('(max-width: 768px)');
+
+function setSidebar(open) {
+    if (document.body.classList.contains('sidebar-open') === open) return;
+    document.body.classList.toggle('sidebar-open', open);
+    sidebarToggle.setAttribute('aria-expanded', String(open));
+    (open ? sidebarClose : sidebarToggle).focus({ preventScroll: true });
+}
+
+sidebarToggle.addEventListener('click', () => setSidebar(true));
+sidebarClose.addEventListener('click', () => setSidebar(false));
+sidebarBackdrop.addEventListener('click', () => setSidebar(false));
+mobile.addEventListener('change', () => setSidebar(false));
+document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') setSidebar(false);
+});
 
 async function readTopicFile(id) {
     if (location.protocol === 'file:') {
         if (!window.localPatternContent) {
             await new Promise((resolve, reject) => {
                 const script = document.createElement('script');
-                script.src = 'js/local-content.js';
+                script.src = 'js/local-content.js?v=20261231h';
                 script.onload = resolve;
                 script.onerror = reject;
                 document.head.append(script);
@@ -34,10 +51,23 @@ async function init() {
     try {
         topics = (await readTopicFile('topics')).filter(topic => topic.completed);
         renderSidebar();
+        renderWelcomeTopics();
         handleInitialNavigation();
     } catch (error) {
         console.error('Erro ao carregar tópicos:', error);
     }
+}
+
+function renderWelcomeTopics() {
+    document.querySelector('.welcome-topics')?.append(...topics.map(topic => {
+        const item = document.createElement('li');
+        const link = document.createElement('a');
+        link.href = '#' + topic.id;
+        link.textContent = topic.title;
+        item.append(link);
+        return item;
+    }));
+    topicPosition.textContent = topics.length + ' tópicos';
 }
 
 function renderSidebar() {
@@ -46,9 +76,15 @@ function renderSidebar() {
         const li = document.createElement('li');
         li.className = 'topic-item';
         if (topic.completed) li.classList.add('completed');
-        li.textContent = topic.title;
+        const link = document.createElement('a');
+        link.href = '#' + topic.id;
+        link.textContent = topic.title;
+        link.addEventListener('click', event => {
+            event.preventDefault();
+            navigateToTopic(index);
+        });
         li.dataset.id = topic.id;
-        li.addEventListener('click', () => navigateToTopic(index));
+        li.append(link);
         topicListElement.appendChild(li);
     });
 }
@@ -60,7 +96,8 @@ async function navigateToTopic(index) {
     const topic = topics[index];
 
     // Fechar sidebar no mobile ao navegar
-    if (window.innerWidth <= 768) document.body.classList.remove('sidebar-open');
+    setSidebar(false);
+    topicPosition.textContent = `${index + 1} de ${topics.length} · ${topic.title}`;
 
     // Atualizar Hash sem recarregar
     window.location.hash = topic.id;
@@ -94,7 +131,13 @@ async function loadTopicContent(id) {
     } finally {
         loaderElement.style.display = 'none';
         mainContentElement.style.opacity = '1';
-        mainContentElement.scrollTo(0, 0);
+        // No celular quem rola é a página; no desktop, a coluna de conteúdo.
+        if (mobile.matches) {
+            const top = document.querySelector('.app-container').getBoundingClientRect().top + window.scrollY;
+            if (window.scrollY > top) window.scrollTo(0, top);
+        } else {
+            document.querySelector('.content-area').scrollTo(0, 0);
+        }
     }
 }
 
@@ -113,14 +156,14 @@ function renderContent(content) {
             <section class="image-gallery">
                 ${content.images.map((img, index) => `
                     <div class="image-viewer-container" id="zoom-container-${index}">
-                        <img src="${img}" id="zoom-img-${index}" class="zoomable-image" alt="Visualização Didática">
+                        <img src="${img}" id="zoom-img-${index}" class="zoomable-image" alt="Quadrinho explicativo: ${content.title}">
                     </div>
                     <div class="zoom-controls">
-                        <button class="zoom-btn" onclick="window.zoomIn(${index})">+</button>
-                        <button class="zoom-btn" onclick="window.zoomOut(${index})">−</button>
-                        <button class="zoom-btn" onclick="window.zoomReset(${index})">⟲</button>
+                        <button class="zoom-btn" aria-label="Ampliar" onclick="window.zoomIn(${index})">+</button>
+                        <button class="zoom-btn" aria-label="Reduzir" onclick="window.zoomOut(${index})">−</button>
+                        <button class="zoom-btn" aria-label="Tamanho original" onclick="window.zoomReset(${index})">⟲</button>
                     </div>
-                    <p class="image-caption">Use os botões para ampliar ou reduzir a imagem.</p>
+                    <p class="image-caption">Toque na imagem para ampliar e arraste para ver os detalhes.</p>
                 `).join('')}
             </section>
         `;
@@ -176,8 +219,8 @@ function renderContent(content) {
         });
 
         // Helpers globais para os botões
-        window.zoomIn = (i) => window.zoomControllers[i].zoom(1.2);
-        window.zoomOut = (i) => window.zoomControllers[i].zoom(0.8);
+        window.zoomIn = (i) => window.zoomControllers[i].zoom(1.5);
+        window.zoomOut = (i) => window.zoomControllers[i].zoom(1 / 1.5);
         window.zoomReset = (i) => window.zoomControllers[i].reset();
     }
 
@@ -186,6 +229,7 @@ function renderContent(content) {
 }
 
 function updateNavButtons() {
+    contentFooter.hidden = false;
     prevBtn.disabled = currentTopicIndex <= 0;
     nextBtn.disabled = currentTopicIndex >= topics.length - 1;
 }

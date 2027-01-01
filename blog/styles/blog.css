@@ -2,7 +2,7 @@
     --bg-color: #fff;
     --text-color: #161616;
     --text-dim: #525252;
-    --accent-color: #174c66;
+    --accent-color: #171717;
     --border-color: #ddd;
     --card-bg: #f6f6f6;
     --code-bg: #010409;
@@ -25,22 +25,23 @@ body {
 /* ── Layout ── */
 
 
-.page, .bar-inner {width:min(92%, 1020px);margin:auto}
-.page main {padding:clamp(2rem,6vw,5rem) 0}
-.site-header {background:#101010;color:white}
-.bar-inner, footer, nav, .brand {display:flex;align-items:center;gap:1.3rem}
-.bar-inner, footer {justify-content:space-between;padding:1rem 0;flex-wrap:wrap}
-.brand {gap:.55rem;font-size:1.25rem;font-weight:650;letter-spacing:-.045em}
-.site-header a, footer a {color:inherit;text-decoration:none}
-.site-header a:hover, footer a:hover {text-decoration:underline}
-footer {border-top:1px solid #ddd;padding:2rem 0}
-.page main>h1 {font-size:clamp(3rem,7vw,5rem);letter-spacing:-.06em;margin-bottom:1.5rem}
+.page main {padding:clamp(1.75rem,6vw,5rem) 0}
+.page main>h1 {font-size:clamp(34px,5.6vw,56px);line-height:1.1;letter-spacing:-.055em;margin-bottom:18px}
 .post-header, .post-content {max-width:760px;margin-inline:auto}
 .post-list {list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1rem}
-.post-list li a {display:flex;flex-direction:column;justify-content:space-between;height:100%;gap:2rem;border:1px solid #ddd;border-radius:14px;padding:1.6rem;text-decoration:none}
-.post-list li a:hover {border-color:#555;background:#fafafa}
-.post-title {font-size:1.4rem;font-weight:650;line-height:1.25;letter-spacing:-.035em;color:#141414}
+.post-list li a {display:flex;flex-direction:column;height:100%;gap:6px;background:#fafafa;border:1px solid #dedede;border-radius:0;padding:20px;text-decoration:none}
+.post-list li a:hover {border-color:#858585;background:#efefef}
+.post-title {font-size:20px;font-weight:700;line-height:1.3;letter-spacing:-.03em;color:#141414}
 .post-date {font-size:.9rem;color:#555}
+.mono {font:600 12px/1.6 monospace;text-transform:uppercase;letter-spacing:.11em;color:var(--text-dim);margin-bottom:12px}
+.intro {max-width:65ch;font-size:clamp(17px,2vw,19px);line-height:1.55;color:var(--text-dim);margin-bottom:clamp(32px,5vw,56px)}
+.intro:has(+ .blog-links) {margin-bottom:20px}
+.blog-links {margin-bottom:clamp(32px,5vw,56px)}
+.blog-links a {display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border-radius:0;background:var(--text-color);color:var(--bg-color);font-size:15px;font-weight:650;text-decoration:none}
+.post-description {font-size:17px;line-height:1.55;color:var(--text-dim)}
+.post-date {margin-top:10px}
+.post-description + .card-action {padding-top:10px}
+.card-action {margin-top:auto;font-size:14px;font-weight:650;color:var(--text-color)}
 /* ── Post page ── */
 
 .post-header {
@@ -48,7 +49,7 @@ footer {border-top:1px solid #ddd;padding:2rem 0}
 }
 
 .post-header h1 {
-    font-size: 2.4rem;
+    font-size: 1.9rem;
     font-weight: 700;
     line-height: 1.2;
     letter-spacing: -0.02em;
@@ -67,9 +68,9 @@ footer {border-top:1px solid #ddd;padding:2rem 0}
 .tag {
     background-color: var(--card-bg);
     border: 1px solid var(--border-color);
-    border-radius: 4px;
+    border-radius: 0;
     padding: 1px 8px;
-    font-size: 0.78rem;
+    font-size: 0.82rem;
     color: var(--accent-color);
 }
 
@@ -87,10 +88,10 @@ footer {border-top:1px solid #ddd;padding:2rem 0}
 }
 
 .post-content h2 {
-    font-size: 1.9rem;
+    font-size: 1.5rem;
     font-weight: 700;
     letter-spacing: -0.01em;
-    margin-top: 3rem;
+    margin-top: 2.25rem;
     margin-bottom: 0.5rem;
     padding-bottom: 0.5rem;
     border-bottom: 1px solid var(--border-color);
@@ -130,7 +131,10 @@ footer {border-top:1px solid #ddd;padding:2rem 0}
 }
 
 .post-content table {
-    width: 100%;
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    overflow-x: auto;
     border-collapse: collapse;
     margin-bottom: 1.5rem;
     font-size: 0.9rem;
@@ -164,7 +168,7 @@ footer {border-top:1px solid #ddd;padding:2rem 0}
     height: auto;
     display: block;
     margin: 1.75rem auto;
-    border-radius: 8px;
+    border-radius: 0;
     border: 1px solid var(--border-color);
 }
 
@@ -192,8 +196,9 @@ footer {border-top:1px solid #ddd;padding:2rem 0}
 .post-content li code {
     background-color: #1e1e1e;
     border: 1px solid #3c3c3c;
-    border-radius: 3px;
+    border-radius: 0;
     padding: 1px 6px;
+    overflow-wrap: anywhere;
     font-size: 0.875em;
     color: #ce9178;
 }
@@ -203,7 +208,7 @@ footer {border-top:1px solid #ddd;padding:2rem 0}
 .code-block {
     background: #1e1e1e;
     border: 1px solid #3c3c3c;
-    border-radius: 6px;
+    border-radius: 0;
     overflow: hidden;
     margin-bottom: 1.5rem;
     font-size: 0.875rem;
@@ -214,14 +219,14 @@ footer {border-top:1px solid #ddd;padding:2rem 0}
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0.4rem 0.75rem 0.4rem 1rem;
+    padding: 0 0 0 1rem;
     background: #2d2d2d;
     border-bottom: 1px solid #3c3c3c;
 }
 
 .code-lang {
-    font-size: 0.72rem;
-    color: #858585;
+    font-size: 0.8rem;
+    color: #b0b0b0;
     font-family: "Consolas", "JetBrains Mono", monospace;
     letter-spacing: 0.04em;
 }
@@ -233,9 +238,10 @@ footer {border-top:1px solid #ddd;padding:2rem 0}
     background: none;
     border: none;
     cursor: pointer;
-    color: #858585;
-    padding: 0.25rem;
-    border-radius: 4px;
+    color: #b0b0b0;
+    width: 44px;
+    height: 44px;
+    border-radius: 0;
     transition: color 0.15s, background 0.15s;
     line-height: 0;
 }
@@ -271,7 +277,7 @@ footer {border-top:1px solid #ddd;padding:2rem 0}
 
 .code-line {
     display: block;
-    padding: 0 1.25rem 0 3.75rem;
+    padding: 0 1rem 0 2.75rem;
     position: relative;
     counter-increment: line;
     min-height: 1.6em;
@@ -281,11 +287,11 @@ footer {border-top:1px solid #ddd;padding:2rem 0}
     content: counter(line);
     position: absolute;
     left: 0;
-    width: 2.75rem;
+    width: 2.1rem;
     text-align: right;
     color: #858585;
     user-select: none;
-    padding-right: 0.75rem;
+    padding-right: 0.5rem;
     border-right: 1px solid #3c3c3c;
     font-size: 0.8em;
     line-height: 1.6em;
@@ -321,12 +327,13 @@ footer {border-top:1px solid #ddd;padding:2rem 0}
 .hljs-addition            { color: #b5cea8; }
 .hljs-deletion            { color: #f14c4c; }
 
-/* ── Responsive ── */
+/* ── Telas maiores ── */
 
-@media (max-width: 600px) {
-    .post-list li a {
-        flex-direction: column;
-        gap: 0.25rem;
-    }
-    .post-header h1 { font-size: 1.4rem; }
+@media (min-width: 640px) {
+    .post-list li a { padding: 24px; }
+    .post-content table { display: table; width: 100%; }
+    .post-header h1 { font-size: 2.4rem; }
+    .post-content h2 { font-size: 1.9rem; margin-top: 3rem; }
+    .code-line { padding: 0 1.25rem 0 3.75rem; }
+    .code-line::before { width: 2.75rem; padding-right: 0.75rem; }
 }

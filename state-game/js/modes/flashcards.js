@@ -18,7 +18,7 @@ Game.register('flashcards', (container) => {
           </div>
         </div>
       </div>
-      <p class="flashcard-hint">Clique na carta para ${flipped ? 'ver o código' : 'ver a explicação'}</p>
+      <p class="flashcard-hint">Toque na carta para ${flipped ? 'ver o código' : 'ver a explicação'}</p>
 
       <div class="btn-row" style="justify-content:center;margin-top:1.5rem">
         <button class="btn btn-outline" onclick="fcNav(-1)" ${idx === 0 ? 'disabled' : ''}>← Anterior</button>
@@ -48,7 +48,7 @@ Game.register('flashcards', (container) => {
     const fc = document.getElementById('flashcard');
     if (fc) fc.classList.toggle('flipped', flipped);
     const hint = document.querySelector('.flashcard-hint');
-    if (hint) hint.textContent = flipped ? 'Clique na carta para ver o código' : 'Clique na carta para ver a explicação';
+    if (hint) hint.textContent = flipped ? 'Toque na carta para ver o código' : 'Toque na carta para ver a explicação';
   };
 
   window.fcNav = (dir) => {

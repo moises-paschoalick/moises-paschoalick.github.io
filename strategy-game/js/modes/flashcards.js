@@ -5,7 +5,7 @@ Game.register('flashcards', (container) => {
     const card = FLASHCARDS[idx];
     container.innerHTML = `
       <h1>🃏 Flashcards</h1>
-      <h2>Clique na carta para virar</h2>
+      <h2>Toque na carta para virar</h2>
 
       <div class="flashcard-scene" onclick="flipCard()">
         <div class="flashcard" id="flashcard">
@@ -17,7 +17,7 @@ Game.register('flashcards', (container) => {
           </div>
         </div>
       </div>
-      <p class="flashcard-hint">Clique na carta para ver a resposta</p>
+      <p class="flashcard-hint">Toque na carta para ver a resposta</p>
 
       <div class="btn-row" style="justify-content:center;margin-top:1.5rem">
         <button class="btn btn-outline" onclick="fcNav(-1)" ${idx === 0 ? 'disabled' : ''}>← Anterior</button>

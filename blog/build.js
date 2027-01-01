@@ -36,6 +36,7 @@ marked.use({ renderer, gfm: true });
 const POSTS_DIR = path.join(__dirname, 'posts');
 const TEMPLATES_DIR = path.join(__dirname, 'templates');
 const OUT_DIR = __dirname;
+const SITE_URL = 'https://moises-paschoalick.github.io/';
 
 function readTemplate(name) {
   return fs.readFileSync(path.join(TEMPLATES_DIR, name), 'utf-8');
@@ -47,7 +48,7 @@ function render(template, vars) {
 
 function formatDate(dateStr) {
   const date = new Date(dateStr);
-  return date.toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' });
+  return date.toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric', timeZone: 'UTC' });
 }
 
 function loadPosts() {
@@ -66,6 +67,20 @@ function buildPost(post, template) {
   const html = marked(post.content);
   const tags = (post.tags || []).map(t => `<span class="tag">${t}</span>`).join('');
   const outDir = path.join(OUT_DIR, post.slug);
+  const url = `${SITE_URL}blog/${post.slug}/`;
+  const isoDate = new Date(post.date).toISOString().slice(0, 10);
+  const jsonLd = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.title,
+    description: post.description || '',
+    datePublished: isoDate,
+    inLanguage: 'pt-BR',
+    keywords: post.tags || [],
+    url,
+    mainEntityOfPage: url,
+    author: { '@type': 'Person', '@id': `${SITE_URL}#person`, name: 'Moisés Paschoalick', url: SITE_URL },
+  }).replace(/</g, '\\u003c');
 
   fs.mkdirSync(outDir, { recursive: true });
   fs.writeFileSync(
@@ -74,6 +89,9 @@ function buildPost(post, template) {
       title: post.title,
       description: post.description || '',
       date: formatDate(post.date),
+      url,
+      isoDate,
+      jsonLd,
       tags,
       content: html,
     })
@@ -86,10 +104,12 @@ function buildIndex(posts, template) {
     `<li>
       <a href="./{{slug}}/index.html">
         <span class="post-title">{{title}}</span>
+        <span class="post-description">{{description}}</span>
         <span class="post-date">{{date}}</span>
+        <span class="card-action">Ler artigo →</span>
       </a>
     </li>`,
-    { slug: p.slug, title: p.title, date: formatDate(p.date) }
+    { slug: p.slug, title: p.title, description: p.description || '', date: formatDate(p.date) }
   )).join('\n');
 
   fs.writeFileSync(

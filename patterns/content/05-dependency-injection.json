@@ -6,6 +6,6 @@
     "codeFile": "Casa.java",
     "code": "@Service\npublic class Casa {\n    private FonteEnergia fonteEnergia;\n\n    // Injeção via construtor: a dependência é 'injetada' de fora\n    public Casa(FonteEnergia fonteEnergia) {\n        this.fonteEnergia = fonteEnergia;\n    }\n\n    public void ligarLuz() {\n        fonteEnergia.fornecerEnergia();\n    }\n}",
     "images": [
-        "assets/images/injecao_dependencia.png"
+        "assets/images/injecao_dependencia.webp"
     ]
 }

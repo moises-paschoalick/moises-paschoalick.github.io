@@ -1,20 +1,68 @@
-[data-theme-toggle] {background:transparent;color:inherit;border:1px solid currentColor;border-radius:7px;padding:7px 12px;font:inherit;font-size:14px;cursor:pointer}
-[data-theme-toggle]::before {content:'☾';margin-right:.4em}
-[data-theme-toggle][aria-pressed=true]::before {content:'☀'}
+/* Mobile first: a base é o celular; telas maiores entram nos @media(min-width). */
+/* Visual compartilhado pelas páginas internas; a página inicial usa home.css. */
+/* Ícone da logo: raio de 25% (9px em 36px). Blocos e linhas ficam retos. */
+:root {--logo-radius:9px;--page:#fff;--ink:#171717;--muted:#525252;--line:#dedede;--control-line:#858585;--hover-home:#efefef}
 :root[data-theme=dark] {
   color-scheme:dark;
-  --bg:#141517; --surface:#202124; --surface2:#303236;
-  --text:#f1f1f1; --text-muted:#bdc1c6; --accent:#b4dbfc; --accent2:#beb1eb;
+  --page:#0b0b0b; --ink:#f1f1f1; --muted:#bcbcbc; --line:#393939; --hover-home:#252525;
+  --bg:var(--page); --surface:#151515; --surface2:#252525;
+  --text:var(--ink); --text-muted:var(--muted); --accent:#f1f1f1; --accent2:#bcbcbc;
   --green:#81cb9c; --red:#ff9692; --yellow:#ecd380;
   --bg-color:var(--bg); --sidebar-bg:var(--surface); --card-bg:var(--surface);
   --text-color:var(--text); --text-dim:var(--text-muted); --accent-color:var(--accent);
-  --hover-bg:#32363c; --border-color:#53565c; --pain-color:var(--red); --cure-color:var(--green);
+  --hover-bg:#252525; --border-color:var(--line); --pain-color:var(--red); --cure-color:var(--green);
 }
-[data-theme=dark] body {background-color:var(--bg);color:var(--text)}
-[data-theme=dark] :is(.mono,.row p,article>p,#curriculo p,footer p,.post-title,.post-date,.post-list a,.post-list small) {color:var(--text)}
-[data-theme=dark] :is(.project-grid .row,.post-list li a,.filters button,.game-header) {background:var(--surface);color:var(--text);border-color:var(--border-color)}
-[data-theme=dark] :is(.row:hover,.post-list li a:hover) {background:var(--hover-bg)}
-[data-theme=dark] :is(.filters button[aria-pressed=true],.languages a[aria-current],.btn-primary,.button,summary) {background:#e7e8ea;color:#161719}
+html {-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body {overflow-wrap:break-word;font-family:Arial,sans-serif;background-color:var(--page);color:var(--ink)}
+
+.bar-inner,.page,.site-footer {width:min(1100px,100% - clamp(32px,9vw,112px));margin-inline:auto}
+.page .site-footer {width:100%}
+.site-header {position:sticky;top:0;z-index:5;background:var(--page);color:var(--ink);border-bottom:1px solid var(--line);font-size:17px;line-height:1.55}
+.bar-inner {display:flex;align-items:center;gap:4px;padding-block:8px;min-height:60px}
+.site-header a,.site-footer a {display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:none}
+.brand {gap:8px;font-size:16px;font-weight:650;letter-spacing:-.04em}
+.bar-inner>.brand {margin-right:auto}
+.bar-inner .brand svg {width:30px;height:30px}
+[data-theme=dark] .brand svg {filter:invert(1)}
+/* data-theme só existe com JavaScript; sem ele o menu fica sempre visível. */
+.bar-inner nav {display:flex;flex-wrap:wrap;font-size:14px}
+.bar-inner nav a {border-radius:var(--logo-radius);padding:0 10px}
+[data-theme] .bar-inner nav {position:absolute;inset:100% 0 auto;display:none;background:var(--page);padding:8px max(16px,4.5vw);border-bottom:1px solid var(--line);font-size:17px}
+[data-theme] .bar-inner nav a {min-height:48px}
+[data-theme] .bar-inner nav.open {display:grid}
+/* Menu: mesma altura, borda e fundo do toggle; a área de toque continua com 44px */
+.site-header .menu-toggle, .site-header .menu-toggle:hover { position: relative; isolation: isolate; flex: none; width: 44px; min-width: 44px; height: 44px; min-height: 44px; padding: 0; border: 0; border-radius: var(--logo-radius); background: transparent; color: var(--ink); font: 14px/1 Arial,sans-serif; cursor: pointer; }
+.site-header .menu-toggle::before { content: ''; position: absolute; z-index: -1; inset: 8px 2px; border: 1px solid var(--control-line); border-radius: var(--logo-radius); background: var(--hover-home); }
+.bar-inner nav a:hover {background:var(--hover-home)}
+.bar-inner nav a[aria-current] {text-decoration:underline;text-underline-offset:5px}
+/* Toggle do modo escuro */
+.site-header [data-theme-toggle], .site-header [data-theme-toggle]:hover { position: relative; flex: none; width: 56px; min-width: 56px; min-height: 44px; padding: 0; border: 0; border-radius: var(--logo-radius); background: transparent; cursor: pointer; }
+.site-header [data-theme-toggle]::before { content: ''; position: absolute; inset: 8px 2px; border: 1px solid var(--control-line); border-radius: var(--logo-radius); background: var(--hover-home); }
+.site-header [data-theme-toggle]::after { content: '☾'; position: absolute; top: 12px; left: 6px; width: 20px; height: 20px; border-radius: 5px; background: var(--ink); color: var(--page); font: 13px/20px Arial,sans-serif; text-align: center; transition: transform .2s; }
+.site-header [data-theme-toggle][aria-checked="true"]::after { content: '☀'; transform: translateX(24px); }
+@media (prefers-reduced-motion: reduce) { .site-header [data-theme-toggle]::after { transition: none; } }
+:is(.site-header,.site-footer) :focus-visible {outline:2px solid currentColor;outline-offset:4px}
+
+.site-footer {border-top:1px solid var(--line);padding-block:28px;display:grid;justify-items:center;gap:14px}
+.site-footer nav {display:flex;flex-wrap:wrap;justify-content:center;gap:0 clamp(10px,2vw,24px);color:var(--muted);font-size:14px}
+.site-footer a:hover {text-decoration:underline;text-underline-offset:4px}
+.site-footer .brand {width:44px;justify-content:center}
+
+@media(min-width:640px) {
+  .bar-inner {gap:8px;min-height:63px}
+  .brand {font-size:19px}
+  .bar-inner .brand svg {width:36px;height:36px}
+  .site-header .menu-toggle {display:none}
+  .bar-inner nav,[data-theme] .bar-inner nav,[data-theme] .bar-inner nav.open {position:static;display:flex;align-items:center;gap:2px;padding:0;border:0;font-size:14px}
+  [data-theme] .bar-inner nav a {min-height:44px}
+}
+@media(min-width:769px) {
+  .app-container,.game-layout {width:min(1100px,100% - clamp(32px,9vw,112px));margin-inline:auto}
+}
+
+[data-theme=dark] :is(.post-title,.post-date,.post-list a,.post-list small) {color:var(--text)}
+[data-theme=dark] :is(.post-list li a,.filters button,.game-header) {background:var(--surface);color:var(--text);border-color:var(--border-color)}
+[data-theme=dark] .post-list li a:hover {background:var(--hover-bg)}
+[data-theme=dark] :is(.filters button[aria-pressed=true],.btn-primary,.mode-item.active,.topic-item.active) {background:#f1f1f1;color:#0b0b0b}
 [data-theme=dark] .btn-success {color:#121513}
-[data-theme=dark] :is(header,footer,#curriculo) {border-color:var(--border-color)}
-[data-theme=dark] .feature {border:1px solid var(--border-color)}
+:is(.blog-links a,.filters button,.btn,.nav-btn,.game-cta-btn,.sidebar-toggle) {border-radius:var(--logo-radius)}

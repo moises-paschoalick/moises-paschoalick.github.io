@@ -114,7 +114,7 @@ Game.register('code-evolution', (container) => {
           </div>
           <div class="panel panel-wrong">
             <p class="panel-label">O código fazia ✗</p>
-            <pre style="font-size:12px; background:#0d0d1a; border-radius:6px; padding:0.75rem; overflow-x:auto"><code class="language-java">serviceTaxCalculator.setTaxType(taxStrategy);
+            <pre style="font-size:12px; background:#0d0d1a; border-radius:0; padding:0.75rem; overflow-x:auto"><code class="language-java">serviceTaxCalculator.setTaxType(taxStrategy);
 <span class="highlight-red">BigDecimal tax = taxStrategy.calculate(amount);</span>
 <span style="color:#8892a4">// ↑ deveria ser:
 // serviceTaxCalculator.calculate(amount)</span></code></pre>

@@ -36,7 +36,7 @@ Game.register('sprint-sim', (container) => {
         <div class="sprint-step ${state}">
           <span class="sprint-badge">Sprint ${s.num}</span>
           <strong>${s.tax} (${s.pct}%)</strong>
-          ${state !== '' ? `<pre style="margin-top:0.5rem;font-size:12px;background:#0d0d1a;padding:0.75rem;border-radius:6px;overflow-x:auto"><code class="language-java">${escapeHtml(s.code)}</code></pre>` : ''}
+          ${state !== '' ? `<pre style="margin-top:0.5rem;font-size:12px;background:#0d0d1a;padding:0.75rem;border-radius:0;overflow-x:auto"><code class="language-java">${escapeHtml(s.code)}</code></pre>` : ''}
           ${state === 'active' ? `
             <p class="mt-1"><strong>${s.question}</strong></p>
             <div class="btn-row">

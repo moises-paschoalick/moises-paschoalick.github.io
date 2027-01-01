@@ -393,8 +393,9 @@ public class Cancelado implements EstadoPedido {
 
     <div class="card">
       <p style="font-size:13px;color:var(--text-muted);margin-bottom:1rem">
-        Clique em qualquer classe para ver o código Java completo.
+        Toque em qualquer classe para ver o código Java completo.
       </p>
+      <p class="text-muted diagram-hint">Arraste o diagrama para o lado para ver tudo.</p>
       <div class="diagram-svg-wrapper">
         ${SVG_MARKUP}
       </div>

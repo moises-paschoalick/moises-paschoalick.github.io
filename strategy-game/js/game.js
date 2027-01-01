@@ -12,12 +12,24 @@ const Game = (() => {
       el.classList.toggle('active', el.dataset.mode === modeName);
     });
     main.innerHTML = '';
+    main.onclick = main.onkeydown = null;
+    main.classList.remove('picking');
+    showActiveMode();
     if (modes[modeName]) {
       modes[modeName](main);
       Prism.highlightAll();
     } else {
       renderHome(main);
     }
+  }
+
+  // No celular: centraliza o modo na faixa e volta ao começo do conteúdo
+  function showActiveMode() {
+    const active = modeList.querySelector('.active');
+    if (active) modeList.scrollLeft = active.offsetLeft - (modeList.clientWidth - active.offsetWidth) / 2;
+    const layout = document.querySelector('.game-layout');
+    const top = layout.getBoundingClientRect().top + window.scrollY;
+    if (window.scrollY > top) window.scrollTo(0, top);
   }
 
   function markDone(modeName) {
@@ -46,7 +58,7 @@ const Game = (() => {
       { mode: 'code-evolution', icon: '📈', title: 'Evolução do Código', desc: 'Os 3 commits reais — do if/else ao Strategy' },
       { mode: 'context-error',  icon: '⚠️', title: 'O Erro do Context',  desc: 'A cena central: Context criado mas não usado' },
       { mode: 'quiz',           icon: '❓', title: 'Quiz de Papéis',     desc: 'TaxCalculator, ISS, TaxTypeStrategy — qual é qual?' },
-      { mode: 'diagram',        icon: '🗺️', title: 'Diagrama Interativo', desc: 'Clique nos elementos do UML' },
+      { mode: 'diagram',        icon: '🗺️', title: 'Diagrama Interativo', desc: 'Toque nos elementos do UML' },
       { mode: 'flashcards',     icon: '🃏', title: 'Flashcards',         desc: 'Vire as cartas e fixe o padrão' },
       { mode: 'drag-drop',      icon: '🖱️', title: 'Arrastar e Soltar',  desc: 'Monte os papéis GoF com os nomes reais' },
       { mode: 'error-hunt',     icon: '🔍', title: 'Caça aos Erros',     desc: 'Encontre os erros no commit 3' },

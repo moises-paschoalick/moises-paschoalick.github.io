@@ -20,16 +20,16 @@ Game.register('drag-drop', (container) => {
   function render() {
     const shuffled = [...blocks].sort(() => Math.random() - 0.5);
     const blocksHtml = shuffled.map(b => `
-      <div class="drag-block" draggable="true" data-id="${b.id}">${b.label}</div>`).join('');
+      <div class="drag-block" draggable="true" role="button" tabindex="0" aria-pressed="false" data-id="${b.id}">${b.label}</div>`).join('');
 
     const zonesHtml = zones.map(z => `
-      <div class="drop-zone" data-zone="${z.id}">
+      <div class="drop-zone" role="button" tabindex="0" data-zone="${z.id}">
         <div class="drop-zone-label">${z.label}</div>
       </div>`).join('');
 
     container.innerHTML = `
       <h1>🖱️ Arrastar e Soltar</h1>
-      <h2>Arraste cada classe para seu papel GoF correto</h2>
+      <h2>Toque em uma classe e depois no papel GoF dela. Se preferir, arraste.</h2>
       <div class="drag-blocks" id="dragBlocks">${blocksHtml}</div>
       <div class="drop-zones">${zonesHtml}</div>
       <div class="btn-row mt-2">
@@ -63,6 +63,40 @@ Game.register('drag-drop', (container) => {
     });
   }
 
+  // Toque (ou teclado): escolhe a classe e depois a zona. O arrastar nativo não existe no celular.
+  let selected = null;
+
+  function select(block) {
+    container.querySelectorAll('.drag-block').forEach(el => {
+      el.classList.toggle('selected', el === block);
+      el.setAttribute('aria-pressed', String(el === block));
+    });
+    container.classList.toggle('picking', Boolean(block));
+    selected = block;
+  }
+
+  function pick(target) {
+    const block = target.closest('.drag-block');
+    const zone = target.closest('.drop-zone');
+    if (selected && zone && block !== selected) {
+      zone.appendChild(selected);
+      placed[selected.dataset.id] = zone.dataset.zone;
+      select(null);
+    } else if (block) {
+      select(block === selected ? null : block);
+    }
+  }
+
+  function bindPicking() {
+    select(null);
+    container.onclick = e => pick(e.target);
+    container.onkeydown = e => {
+      if ((e.key !== 'Enter' && e.key !== ' ') || !e.target.matches('.drag-block, .drop-zone')) return;
+      e.preventDefault();
+      pick(e.target);
+    };
+  }
+
   window.ddCheck = () => {
     let correct = 0;
     const total = blocks.length;
@@ -85,4 +119,5 @@ Game.register('drag-drop', (container) => {
   };
 
   render();
+  bindPicking();
 });

@@ -12,12 +12,24 @@ const Game = (() => {
       el.classList.toggle('active', el.dataset.mode === modeName);
     });
     main.innerHTML = '';
+    main.onclick = main.onkeydown = null;
+    main.classList.remove('picking');
+    showActiveMode();
     if (modes[modeName]) {
       modes[modeName](main);
       Prism.highlightAll();
     } else {
       renderHome(main);
     }
+  }
+
+  // No celular: centraliza o modo na faixa e volta ao começo do conteúdo
+  function showActiveMode() {
+    const active = modeList.querySelector('.active');
+    if (active) modeList.scrollLeft = active.offsetLeft - (modeList.clientWidth - active.offsetWidth) / 2;
+    const layout = document.querySelector('.game-layout');
+    const top = layout.getBoundingClientRect().top + window.scrollY;
+    if (window.scrollY > top) window.scrollTo(0, top);
   }
 
   function markDone(modeName) {
@@ -45,7 +57,7 @@ const Game = (() => {
     const cards = [
       { mode: 'string-problem',  icon: '⚠️', title: 'O Problema do String',  desc: 'O que silenciosamente quebra sem o padrão State' },
       { mode: 'order-simulator', icon: '🎮', title: 'Simulador de Pedido',   desc: 'Navegue o state machine — veja o Java em execução' },
-      { mode: 'diagram',         icon: '🗺️', title: 'Diagrama UML',          desc: 'Estrutura do padrão — clique em cada classe' },
+      { mode: 'diagram',         icon: '🗺️', title: 'Diagrama UML',          desc: 'Estrutura do padrão — toque em cada classe' },
       { mode: 'drag-drop',       icon: '🖱️', title: 'Arrastar e Soltar',     desc: 'Monte os papéis GoF com as classes reais' },
       { mode: 'error-hunt',      icon: '🔍', title: 'Caça ao Erro',          desc: 'Encontre os problemas do setEstado(String)' },
       { mode: 'flashcards',      icon: '🃏', title: 'Flashcards',            desc: 'Código na frente, explicação no verso' },
